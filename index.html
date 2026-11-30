@@ -1061,7 +1061,7 @@ const authErr=m=>({adresse:'Cette adresse n’est pas acceptée : utilisez votre
   code_expire:'Ce code a expiré ou a été trop souvent mal saisi : demandez-en un nouveau.'}[m]||(/fetch|network|load failed/i.test(m)?'Pas de réseau : réessayez dans un instant.':/token|json|unexpected/i.test(m)?'Le script Google ne répond pas correctement : vérifiez son déploiement et ses autorisations.':'Erreur du script Google : '+m));
 async function authInit(){
   if(!syncOn()) return true;
-  try{const c=await api({action:'config'}); authCfg={codeEmail:!!c.codeEmail,domaines:c.domaines||[]}; try{localStorage.setItem(AUTHCFG_KEY,JSON.stringify(authCfg));}catch(e){}}
+  try{const c=await api({action:'config'}); authCfg={codeEmail:!!c.codeEmail,domaines:c.domaines||[],autres:!!c.autres}; try{localStorage.setItem(AUTHCFG_KEY,JSON.stringify(authCfg));}catch(e){}}
   catch(e){try{authCfg=JSON.parse(localStorage.getItem(AUTHCFG_KEY)||'null');}catch(x){authCfg=null;}}   // hors réseau : dernière configuration connue
   if(!authOn()) return true;
   SES=sesLoad(); if(SES){showWho(SES.email); return true;}
@@ -1069,7 +1069,7 @@ async function authInit(){
 function nomDepuisEmail(e){return e.split('@')[0].split(/[._-]+/).filter(Boolean).map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');}
 async function gSend(){const e=$('#gEmail').value.trim().toLowerCase(), doms=(authCfg&&authCfg.domaines)||[]; $('#gateMsg').textContent='';
   if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e)){$('#gateMsg').textContent='Adresse e-mail incomplète.'; return;}
-  if(doms.length&&!doms.includes(e.split('@')[1])){$('#gateMsg').textContent='Seules les adresses '+doms.map(d=>'@'+d).join(', ')+' sont acceptées.'; return;}
+  if(doms.length&&!doms.includes(e.split('@')[1])&&!(authCfg&&authCfg.autres)){$('#gateMsg').textContent='Seules les adresses '+doms.map(d=>'@'+d).join(', ')+' sont acceptées.'; return;}
   $('#gSend').disabled=true;
   try{await api({action:'demande_code',email:e}); gEmailVal=e; $('#gTo').textContent=e; $('#gateMail').hidden=true; $('#gateCode').hidden=false; $('#gCode').value=''; setTimeout(()=>$('#gCode').focus(),50);}
   catch(x){$('#gateMsg').textContent=authErr(x.message);} finally{$('#gSend').disabled=false;}}
