@@ -109,6 +109,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none;b
 .check input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--rouge)}
 .alert{border-radius:6px;padding:9px 11px;font-size:14px;border:1px solid;display:flex;flex-direction:column;gap:8px}
 .alert b{font-weight:700}
+.alert.avecnac{flex-direction:row;align-items:center;gap:12px} .alert.avecnac>span{flex:1 1 auto}
+.nacimg{flex:none;width:112px;height:auto;border-radius:6px;border:1px solid rgba(0,0,0,.15);background:#fff}
+.fragwarn .nacimg{margin-left:auto;align-self:center}
+@media (max-width:560px){.nacimg{width:84px}}
 .alert.o{background:var(--orange-pale);border-color:var(--orange)}
 .alert.r{background:var(--stop-pale);border-color:var(--stop)}
 .alert.v{background:var(--vert-pale);border-color:var(--vert)}
@@ -497,6 +501,7 @@ h3.sub{margin:18px 0 0;font:700 16px var(--titre);color:var(--rouge-fonce)}
   .phfig img{flex:1 1 0;min-height:0;width:100%;height:100%;max-height:none;object-fit:contain} .phfig figcaption{flex:none;font-size:8.5pt;line-height:1.2}
   .phpage h2 small{font-weight:400;margin-left:2mm}
   .danger{padding:2.5mm 4mm;gap:4mm;border-width:2px;border-radius:2mm;break-inside:avoid} .danger svg{width:12mm;height:auto} .danger .dt{font-size:12pt;margin-bottom:.5mm} .danger p{font-size:9pt} .danger .ag{font-size:10pt;margin-top:.5mm} .danger .dm{font-size:8pt;margin-top:.5mm}
+  .fragwarn .nacimg{width:26mm;border-radius:1mm}
   .fragwarn{padding:2mm 3mm;gap:3mm;border-width:1.5px;border-left-width:2mm;font-size:8.5pt;margin:1mm 0 1.5mm;break-inside:avoid} .fragwarn svg{width:7mm;height:auto} .devis li.warn{padding-left:2mm;border-left-width:1mm}
   .pronly{display:block} .majtab{font-size:8pt;margin:1mm 0 0} .majtab th{font-size:6.5pt;padding:.5mm 1.5mm} .majtab td{padding:.8mm 1.5mm} .majtab td.qd{font-size:7pt}
   .ticks{font-size:8.5pt;gap:1mm 6mm;margin:1mm 0 0} .ticks span::before{width:3mm;height:3mm;border-width:1px}
@@ -1479,7 +1484,7 @@ function renderRoofs(){
         <select data-f="rat" id="rat_${r.id}" aria-label="Repérage amiante avant travaux"><option value="">— Repérage amiante avant travaux —</option>${RAT.map(o=>`<option value="${o[0]}" ${r.rat===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
         ${r.rat==='autre'?`<input type="text" data-f="ratAutre" id="ratA_${r.id}" placeholder="Précisez" value="${esc(r.ratAutre)}">`:''}</div>`;
     }
-    if(fr) alerts+=`<div class="alert r"><span><b>Toit fragile.</b> On ne prend jamais appui directement dessus. En priorité, travail depuis une <b>nacelle de couvreur</b> (étape C) ; sinon cheminement uniquement sur chemin de marche Sécuriplac avec antichute (mode opératoire MOSI CM). Les filets en sous-face sont chiffrés dans l’aide au devis.</span></div>`;
+    if(fr) alerts+=`<div class="alert r avecnac"><span><b>Toit fragile.</b> On ne prend jamais appui directement dessus. En priorité, travail depuis une <b>nacelle de couvreur</b> (étape C) ; sinon cheminement uniquement sur chemin de marche Sécuriplac avec antichute (mode opératoire MOSI CM). Les filets en sous-face sont chiffrés dans l’aide au devis.</span><img class="nacimg" src="${EPI_IMG.nacelle_couvreur}" alt="Nacelle de couvreur sur camion-grue"></div>`;
     const pf=r.translu?(r.pfGrille==='oui'?`<div class="alert v"><span><b>Points fragiles protégés.</b> Grilles ou capots antichute en place : pas de sécurisation particulière. Vérifier sur place leur état et leur fixation.</span></div>`
       :r.pfGrille?`<div class="alert o"><span><b>Points fragiles ${r.pfGrille==='non'?'non protégés':'à vérifier'}.</b> Risque de chute au travers. À sécuriser si l’intervention se fait à proximité : grille ou capot antichute, sangle d’ancrage pour lanterneau, ou balisage à distance. Ces points seuls ne rendent pas le toit fragile : pas de Sécuriplac obligatoire.</span></div>`:''):'';
     return `<div class="roof" data-id="${r.id}">
@@ -1912,7 +1917,7 @@ function planHint(types){const M=measures(), t=types.filter(x=>M[x]).map(x=>x===
 function renderAnalysis(){
   const a=S.an, st=STEPS.find(s=>s.k===S.sub); let h=`<h3><small>Étape ${st.k} · ${st.f}</small>${st.q}</h3>`;
   if(st.k==='A') h+=planHint(['echelle','echaf','crino','escalier','acces'])+multiHtml('acces','Moyen d’accès','Plusieurs choix possibles.');
-  if(st.k==='B') h+=(S.roofs.some(isFragile)?'<div class="alert r"><span><b>Toit fragile.</b> En priorité, travail depuis une nacelle de couvreur (étape C), sans cheminement sur le toit. Sinon, cheminement uniquement sur chemin de marche Sécuriplac avec antichute (MOSI CM), jamais directement sur la couverture.</span></div>':'')
+  if(st.k==='B') h+=(S.roofs.some(isFragile)?`<div class="alert r avecnac"><span><b>Toit fragile.</b> En priorité, travail depuis une nacelle de couvreur (étape C), sans cheminement sur le toit. Sinon, cheminement uniquement sur chemin de marche Sécuriplac avec antichute (MOSI CM), jamais directement sur la couverture.</span><img class="nacimg" src="${EPI_IMG.nacelle_couvreur}" alt="Nacelle de couvreur sur camion-grue"></div>`:'')
     +(S.roofs.some(pointsNonProteges)?'<div class="alert o"><span><b>Points fragiles non protégés.</b> Cheminement à distance des lanterneaux, plaques translucides et trappes de désenfumage, ou protection avant de passer à proximité (grille, capot, sangle d’ancrage pour lanterneau).</span></div>':'')+planHint(['secu'])+multiHtml('chemin','Cheminement','Plusieurs choix possibles.');
   if(st.k==='C') h+=planHint(['nacelle','gc_ex','ldv_ex','ancrage_ex','gc','ldv','ancrage','secu'])
     +`<span class="rang">1 · Protection collective, toujours en premier</span>`+multiHtml('epc','Protection collective au poste','Plusieurs modes peuvent se combiner.')
@@ -2282,7 +2287,7 @@ function buildDoc(v,withCfg,opt={}){
     ${S.roofs.some(isFragile)?`<div class="fragwarn">${warnIcon(30)}<div><b>Toit fragile${fragNoms()}.</b> Jamais d’appui direct sur la couverture. ${nacCouvSeule()
       ?'Travail prévu depuis la <b>nacelle de couvreur</b> (panier sur camion-grue), sans marcher sur la couverture.'
       :!fragileSurToit()?'Travail prévu depuis la nacelle ou l’échafaudage, sans marcher sur la couverture. Si une partie se fait sur le toit : <b>nacelle de couvreur</b> en priorité, sinon filets en sous-face <b>ET</b> chemin de marche Sécuriplac avec antichute.'
-      :`<b>1. Nacelle de couvreur</b> (panier sur camion-grue) : à étudier en premier, on travaille sans marcher sur la couverture.${S.an.epc.sel.includes('nacelle_couvreur')?' <b>Prévue.</b>':''} <b>2. Sinon</b>, il faut <b>les deux</b>, à chiffrer obligatoirement : une <b>protection collective</b> (filets en sous-face) <b>ET</b> une <b>protection individuelle</b> (chemin de marche Sécuriplac DIMOS avec antichute, mode opératoire MOSI CM).`}</div></div>`:''}
+      :`<b>1. Nacelle de couvreur</b> (panier sur camion-grue) : à étudier en premier, on travaille sans marcher sur la couverture.${S.an.epc.sel.includes('nacelle_couvreur')?' <b>Prévue.</b>':''} <b>2. Sinon</b>, il faut <b>les deux</b>, à chiffrer obligatoirement : une <b>protection collective</b> (filets en sous-face) <b>ET</b> une <b>protection individuelle</b> (chemin de marche Sécuriplac DIMOS avec antichute, mode opératoire MOSI CM).`}</div><img class="nacimg" src="${EPI_IMG.nacelle_couvreur}" alt="Nacelle de couvreur sur camion-grue"></div>`:''}
     ${ev.devis.length?`<ul class="devis">${ev.devis.map(d=>`<li${d.warn?' class="warn"':''}><span>${d.warn?'⚠ ':''}${esc(d.txt)}</span><span>${esc(d.qty)}</span></li>`).join('')}</ul>`:'<p class="msg">Aucune ligne de sécurisation particulière.</p>'}</div>`;
   if(v==='devis'){const va=vigActives();
     h+=`<div class="card vigcard"><h2><span class="num">${++n}</span>Vigilances avant devis</h2>
