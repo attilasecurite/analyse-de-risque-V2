@@ -145,7 +145,7 @@ function sesClear(){try{localStorage.removeItem(SES_KEY);}catch(e){}}
 const authOn=()=>!!(authCfg&&authCfg.codeEmail);
 const authErr=m=>({adresse:'Cette adresse n’est pas acceptée : utilisez votre adresse professionnelle ATTILA.',trop:'Trop de demandes de code : réessayez dans une heure.',quota:'Envoi de codes momentanément indisponible.',code_faux:'Code incorrect.',code_expire:'Code expiré : demandez-en un nouveau.'}[m]||(/fetch|network|load failed/i.test(m)?'Pas de réseau : réessayez dans un instant.':/token|json|unexpected/i.test(m)?'Le script Google ne répond pas correctement : vérifiez son déploiement et ses autorisations.':'Erreur du script Google : '+m));
 function connexion(msg){const d=(authCfg&&authCfg.domaines||[])[0]||'attila.fr'; $('#dash').hidden=true;
-  $('#state').innerHTML=`<div class="hint ko gate"><b>Tableau de bord réservé aux équipes ATTILA.</b><span>${msg||'Saisissez votre adresse e-mail professionnelle : vous allez recevoir un code de connexion. Vous verrez ensuite les analyses de votre agence.'}</span>
+  $('#state').innerHTML=`<div class="hint ko gate"><b>Tableau de bord réservé aux équipes ATTILA.</b><span>${msg||'Saisissez votre adresse e-mail professionnelle : vous allez recevoir un code de connexion. Vous verrez ensuite vos analyses, et toutes celles de vos agences si vous êtes franchisé.'}</span>
     <div id="gStep1" class="gate"><input type="email" id="gEmail" placeholder="prenom.nom@${esc(d)}" autocomplete="email"><button type="button" class="line" id="gSend">Recevoir mon code</button></div>
     <div id="gStep2" class="gate" hidden><span>Code envoyé à <b id="gTo"></b> (valable 10 minutes).</span><input type="text" id="gCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123 456"><button type="button" class="line" id="gCheck">Valider</button></div>
     <span class="err" id="gErr"></span></div>`;
@@ -184,11 +184,11 @@ async function load(){
     const l=await call({action:'list',limit:5000});
     ANA=l.analyses||[]; PERIM=l.perimetre||{admin:true,agences:[],email:x?x.email:''}; OUV=l.ouvertures30j||{};
     $('#state').innerHTML='';
-    if(!PERIM.admin&&!PERIM.agences.length){$('#dash').hidden=true;
-      $('#sous').textContent='Tableau de bord de votre agence';
-      $('#state').innerHTML=`<div class="hint"><b>Aucune analyse enregistrée avec ${esc(PERIM.email||'votre adresse')} pour le moment.</b><br>
-        Le tableau de bord de votre agence s’affichera ici dès votre première analyse enregistrée dans l’outil (agence renseignée à l’étape 1).<br>
-        Gérant ou RA qui ne rédige pas d’analyse : demandez à la direction QHSE de vous rattacher à votre agence.</div>`; return;}
+    if(!PERIM.admin&&!ANA.length){$('#dash').hidden=true;
+      $('#sous').textContent='Tableau de bord';
+      $('#state').innerHTML=`<div class="hint"><b>Aucune analyse à afficher pour ${esc(PERIM.email||'votre adresse')} pour le moment.</b><br>
+        Vos analyses s’afficheront ici dès la première enregistrée dans l’outil avec cette adresse.<br>
+        Franchisé : demandez à la direction QHSE de vous donner accès à toutes les analyses de vos agences.</div>`; return;}
     $('#dash').hidden=false; prepFiltres(); maj();
   }catch(e){
     $('#dash').hidden=true;
@@ -203,7 +203,12 @@ const libQui=a=>(a.redacteur&&a.redacteur.trim())||a.compte||'(non renseigné)';
 const libClient=a=>(a.client&&a.client.trim())||'(sans client)';
 
 /* ---------- filtres ---------- */
-function agencesDispo(){return PERIM.admin?[...new Set(ANA.map(a=>(a.agence||'').trim()).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'fr')):PERIM.agences;}
+function agencesDispo(){const l=ANA.map(a=>(a.agence||'').trim()).concat(PERIM.admin?[]:PERIM.agences||[]).filter(Boolean), vu=new Map();   // agences de ses propres analyses + agences ouvertes par la direction QHSE
+  l.forEach(x=>{if(!vu.has(norm(x))) vu.set(norm(x),x);}); return [...vu.values()].sort((x,y)=>x.localeCompare(y,'fr'));}
+function perimTxt(){if(PERIM.admin) return 'Vous voyez tout le réseau (direction QHSE). ';
+  const n=(PERIM.agences||[]).length, fr=(PERIM.franchises||[]).filter(Boolean);
+  if(!n) return 'Vous voyez les analyses que vous avez enregistrées. ';
+  return `Vous voyez toutes les analyses ${n>1?'de vos '+n+' agences':'de l’agence '+esc(PERIM.agences[0])}${fr.length?' (franchisé '+esc(fr.join(', '))+')':''}, et les vôtres. `;}
 function prepFiltres(){
   const ags=agencesDispo(), url=new URLSearchParams(location.search).get('agence'), sel=$('#fAgence');
   const trouve=v=>v==null?undefined:v===''?(ags.length>1?'':undefined):ags.find(x=>norm(x)===norm(v));   // agence demandée dans l'adresse, sinon la dernière choisie
@@ -246,7 +251,7 @@ function maj(){
   const lieu=ag?'agence '+ag:(PERIM.admin?'réseau ATTILA':ags.length>1?'agences '+ags.join(', '):'agence '+(ags[0]||''));
   $('#sous').textContent='Tableau de bord · '+lieu; document.title='Tableau de bord — '+lieu;
   const bits=[vq.value?vq.options[vq.selectedIndex].text.replace(/ \(\d+\)$/,''):'',vc.value?'client '+vc.options[vc.selectedIndex].text.replace(/ \(\d+\)$/,''):'',$('#fPeriode').value?$('#fPeriode').options[$('#fPeriode').selectedIndex].text.toLowerCase():''].filter(Boolean);
-  $('#perim').innerHTML=(PERIM.admin?'Vous voyez tout le réseau (direction QHSE). ':`Vous voyez les analyses ${ags.length>1?'de vos agences':'de votre agence'}. `)
+  $('#perim').innerHTML=perimTxt()
     +(bits.length?`Filtre : <b>${esc(bits.join(' · '))}</b><button type="button" class="line" id="raz">Tout afficher</button>`:'');
   const r=$('#raz'); if(r) r.onclick=()=>{vq.value=''; vc.value=''; $('#fPeriode').value=''; remplirQuiClient(); maj();};
   kpis(rows); mois(rows); tabAgences(); tabPersonnes(); liste();
