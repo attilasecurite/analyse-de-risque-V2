@@ -194,7 +194,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none;b
 .stage svg .obj{cursor:grab}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:0;padding:0;list-style:none}
 #legend:not(:empty){padding-top:6px}
-.zcoul{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap} .zcoul>span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--encre-2);margin-right:2px}
+.zcoul{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.kc{border:1.5px solid var(--trait);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:30px}
+.kc.on{background:#FFAB00;border-color:#c77c00;color:#1b1b1b} .kc:disabled{opacity:.4;cursor:not-allowed}
+.kh{display:inline-flex;align-items:center;gap:6px;font-size:13px} .bar .kh input[type=number]{width:74px;flex:0 0 74px;min-width:0;min-height:32px;padding:4px 6px;border:1.5px solid var(--trait);border-radius:6px;font-size:16px} .kh small,.kres small{color:var(--encre-2)}
+.kres{font-size:13.5px} .kres b{font-size:15px} .zcoul>span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--encre-2);margin-right:2px}
 .zc{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);padding:0;cursor:pointer} .zc.on{box-shadow:0 0 0 2.5px var(--encre)}
 #legend .legend{font-size:12.5px;gap:3px 14px} #legend .legend i{width:10px;height:10px}
 #legend table{font-size:12.5px} #legend th{font-size:10px;padding:3px 6px} #legend td{padding:3px 6px;vertical-align:middle} #legend .legtab svg{height:15px;width:auto} #legend .tagref{font-size:11.5px;padding:0 4px;min-width:20px;border-width:1px} #legend .pnum{width:19px;height:19px;font-size:11px} #legend .legtot{font-size:12.5px;margin-top:4px}
@@ -804,7 +808,7 @@ const VIGIL=[
    d:['Autorisation à demander en mairie avant le chantier : permis de stationnement, ou permission de voirie si le matériel est ancré au sol. Délai variable selon la commune, de quelques jours à plusieurs semaines.',
       'À chiffrer : redevance d’occupation (surface × durée) et signalisation temporaire.',
       'Chaussée réduite : arrêté de circulation, panneaux, voire homme trafic, à chiffrer aussi.'],
-   sug:()=>{const l=[...new Set(S.objs.filter(o=>['camion','nacelle','balisage','heras_ch'].includes(o.t)).map(o=>TOOLS[o.t].p||TOOLS[o.t].n))]; return l.length?l.join(', ')+' sur le plan':'';},
+   sug:()=>{const l=[...new Set(S.objs.filter(o=>['camion','nacelle','grue_nac','balisage','heras_ch'].includes(o.t)).map(o=>TOOLS[o.t].p||TOOLS[o.t].n))]; return l.length?l.join(', ')+' sur le plan':'';},
    auto:()=>false},
   {id:'ligne',t:'Ligne électrique aérienne à proximité',q:'Ligne électrique aérienne proche (nacelle, grue, échelle, profilés longs)',
    d:['Distances minimales à tenir avec la nacelle, l’échelle, les profilés et les charges : 3 m sous 50 000 V, 5 m à partir de 50 000 V.',
@@ -847,7 +851,7 @@ function camionListe(){const M=measures(), k=mppEff(), lng=t=>!M[t]?'':isNaN(M[t
   if(M.nacelle) mat.push(['Nacelle',nb('nacelle')>1?'× '+nb('nacelle'):'à acheminer']);
   if(M.levage) mat.push(['Grue / moyen de levage',nb('levage')>1?'× '+nb('levage'):'à prévoir']);
   if((S.an.epc.sel||[]).includes('filet_sousface')||M.filet_sf) mat.push(['Filets en sous-face',(M.filet_sf&&M.filet_sf.area>0?fmtN(M.filet_sf.area)+' m², ':'')+'posés avant l’intervention']);
-  if(S.an.epc.sel.includes('nacelle_couvreur')) mat.push(['Nacelle de couvreur (camion-grue) et harnais attaché au panier','réservée']);
+  if(S.an.epc.sel.includes('nacelle_couvreur')) mat.push(['Nacelle de couvreur (camion-grue) et harnais attaché au panier',klaasNoms().length?klaasNoms().join(' · ')+' : réservée':'réservée']);
   if(fragileSurToit()&&!M.secu&&!nacCouvSeule()) mat.push(['Chemin de marche Sécuriplac + antichute','à métrer']);
   if(pfActif()) mat.push(['Protections des points fragiles','grilles, capots ou sangles d’ancrage de lanterneau']);
   if(mat.length) G.push(['Matériel',mat]);
@@ -900,7 +904,7 @@ const OPT={
     {id:'ldv',l:'Sous EPI, sur ligne de vie ou ancrages',niv:O,devis:'Cheminement sous EPI : temps de sécurisation + vérification de la ligne de vie',qty:'ldv_all'}
   ],
   epc:[
-    {id:'nacelle_couvreur',l:'Nacelle de couvreur (panier sur camion-grue)',img:'nacelle_couvreur',badge:'Toit fragile : protection collective',badgeIf:()=>S.roofs.some(isFragile),niv:O,hint:'On travaille depuis le panier, sans jamais marcher sur la couverture. Très utile en périphérie du bâtiment. Camion-grue choisi selon la portée et la hauteur du chantier.',devis:'Nacelle de couvreur sur camion-grue : location avec grutier, portée adaptée au chantier, mise en station et balisage au sol'},
+    {id:'nacelle_couvreur',l:'Nacelle de couvreur (panier sur camion-grue)',img:'nacelle_couvreur',badge:'Toit fragile : protection collective',badgeIf:()=>S.roofs.some(isFragile),niv:O,hint:'On travaille depuis le panier, sans jamais marcher sur la couverture. Très utile en périphérie du bâtiment. Camion-grue choisi selon la portée et la hauteur du chantier.',get devis(){const k=klaasNoms(); return 'Nacelle de couvreur sur camion-grue'+(k.length?' ('+k.join(' · ')+')':'')+' : location avec grutier, portée adaptée au chantier, mise en station et balisage au sol';}},
     {id:'filet_sousface',l:'Filets en sous-face',img:'filet_sousface',badge:'Toit fragile : protection collective',badgeIf:()=>S.roofs.some(isFragile),niv:O,hint:'Tendus sous la couverture, posés depuis l’intérieur par du personnel formé : ils retiennent en cas de passage au travers. Tracez la zone sur le plan pour obtenir la surface.',devis:'Filets en sous-face : pose par personnel formé + accès par l’intérieur',qty:'filet_sf'},
     {id:'gc_permanent',l:'Garde-corps permanents',niv:V},
     {id:'acrotere',l:'Acrotère de 1,10 m ou plus (vaut protection collective)',niv:V,hint:'En dessous de 1,10 m, l’acrotère ne suffit pas : ajoutez un garde-corps ou une autre protection collective.'},
@@ -950,6 +954,7 @@ const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AA
 const TOOLS={   // couleurs vives, par famille : installation = oranges, accès = cyans, levage = violet, postes = rouges et roses, existant = bleus, à créer = verts, amiante = magentas
   camion:{g:'Installation',n:'Camion',k:'veh',c:'#FF3D00',w:7,h:2.5},
   nacelle:{g:'Installation',n:'Nacelle (poste de travail)',p:'Nacelle',k:'veh',c:'#FF6D00',w:6.5,h:2.3,reach:10,lab:'Nacelle'},
+  grue_nac:{g:'Installation',n:'Camion-grue nacelle (36, 44, 52 m)',p:'Camion-grue nacelle',k:'veh',c:'#FFAB00',w:9.2,h:2.5,klaas:1,lab:'Camion-grue'},   // Klaas : cercle de portée d'après l'abaque
   balisage:{g:'Installation',n:'Cône de balisage',p:'Cône',k:'pt',c:'#FF9100',cone:1},
   heras_ch:{g:'Installation',n:'Barrière Heras',p:'Heras',k:'line',c:'#FF4081',sw:.9,dash:[.35,.55],short:'Heras',heras:1},   // balisage du chantier : même tracé et mêmes panneaux de 3,50 m que la barrière de la zone amiante
   echelle:{g:'Accès',n:'Échelle',k:'pt',c:'#00BFA5',code:'ÉCH'},
@@ -980,9 +985,30 @@ const TOOLS={   // couleurs vives, par famille : installation = oranges, accès 
   dechets:{g:'Amiante',n:'Stockage déchets amiantés',p:'Déchets',k:'pt',c:'#C51162',code:'DÉC'},
   panneau:{g:'Amiante',n:'Panneau « Danger amiante »',p:'Panneau',k:'pt',c:'#F50057',logo:1}
 };
+/* Nacelles sur camion-grue Klaas (abaques constructeur « Bühne ») : hauteur du plancher du panier et portée mesurée depuis l'axe de rotation de la grue.
+   Courbes relevées sur les abaques Klaas (K750 RS / RH du 07.01.2019, K950 du 17.05.2021, K1003), du haut de la flèche jusqu'au repère « max. … kg » ;
+   plus bas que ce repère, la portée reste celle du repère. Valeurs indicatives : elles varient selon le porteur, à confirmer avec le loueur.
+   L : longueur du porteur · W : largeur · ax : axe de rotation de la grue, en mètres depuis l'arrière du camion. */
+const KLAAS={
+  k750:{n:'Klaas K750',h:'36 m',L:8.1,W:2.3,ax:2,c:{a:[[33.4,3.5],[33,5.73],[32,9.48],[31,12.02],[30,14.03],[29,15.72],[28,17.18],[27,18.47],[26,19.62],[25,20.66],[24,21.6],[23,22.46],[22,23.25],[21,23.96],[20,24.61],[19,25.21],[18.4,25.54],[17,26.25],[16.4,26.52]]},p:{p120:['a',16.4],p200:['a',18.4]}},
+  k950:{n:'Klaas K950',h:'44 m',L:9.2,W:2.5,ax:2.6,c:{a:[[41.1,3.5],[40,9.5],[39,12.8],[38,15.2],[37,17.3],[36,19.0],[35,20.6],[34,22.0],[33,23.3],[32,24.4],[31,25.5],[30,26.5],[29,27.4],[28,28.3],[27,29.1],[26,29.8],[25,30.5],[24,31.0],[23,31.7],[22,32.2],[21,32.8],[20.5,33.0]],b:[[40,3.0],[39,8.6],[38,12.0],[37,14.5],[36,16.6],[35,18.4],[34,19.9],[33,21.3],[32,22.6],[31,23.7],[30,24.8],[29,25.8],[28,26.7],[27,27.6],[26,28.3],[25,29.0],[24,29.6],[23,30.3],[22,31.0],[21.8,31.0],[21,31.4],[20,32.0],[19,32.5],[18.6,32.5]],r:[[36.6,4.5],[36,6.9],[35,10.3],[34,12.85],[33,14.75],[32,16.55],[31,18.0],[30,19.35],[29,20.55],[28,21.65],[27,22.7],[26,23.65],[25,24.5],[24,25.25],[23,26.0],[22,26.7],[21,27.3],[20,27.85],[19,28.35],[18,28.95],[17.7,29.0]]},p:{p120:['a',20.5],p200:['a',24],p300:['b',25],p500:['r',17.7]}},
+  k1003:{n:'Klaas K1003',h:'52 m',L:10.9,W:2.55,ax:2.6,c:{a:[[50.3,6.0],[49,12.05],[48,13.6],[47,14.85],[46,15.9],[45,16.8],[44,17.55],[43,18.2],[42,18.75],[41,19.2],[40,19.65],[39.5,19.9],[39,20.6],[38,22.3],[37,23.7],[36,25.0],[35,26.2],[34,27.35],[33,28.35],[32,29.3],[31,30.15],[30,31.0],[29,31.75],[28,32.45],[27,33.1],[26,33.7],[25,34.35],[24,34.85],[23,35.35],[22,35.85],[21.5,36.0],[21,36.25],[20,36.65],[19,37.0]],b:[[50,8.5],[49,10.4],[48,11.95],[47,13.2],[46,14.2],[45,15.1],[44,15.9],[43,16.5],[42,17.05],[41.6,17.2],[39,17.25],[38,18.9],[37,20.55],[36,22.0],[35,23.3],[34,24.55],[33,25.65],[32,26.75],[31,27.6],[30,28.5],[29,29.35],[28,30.1],[27,30.85],[26,31.5],[25,32.15],[24,32.75],[23,33.3],[22.6,33.5],[22,33.85],[21,34.3],[20,34.7],[19.3,35.0],[19,35.1],[18,35.45],[17,35.85],[16.5,36.0]],r:[[44.5,5.3],[44,7.8],[43,9.8],[42,11.3],[41,12.45],[40,13.35],[39,14.1],[37.5,14.1],[37,15.35],[36,17.3],[35,19.0],[34,20.5],[33,21.85],[32,23.1],[31,24.25],[30,25.25],[29,26.2],[28,27.0]]},p:{p120:['a',19],p200:['a',21.5],p300:['b',22.6],p500:['r',28]}}
+};
+const PANIERS={p120:'1 pers. · 120 kg',p200:'2 pers. · 200 kg',p300:'3 pers. · 300 kg',p500:'3 pers. + matériel · 500 kg'};
+function klaasPortee(km,kp,h){const K=KLAAS[km], q=K.p[kp]||K.p.p200, c=K.c[q[0]], yc=q[1];
+  if(h>c[0][0]) return 0;   // plus haut que le panier ne monte
+  let xc=0; for(const [y,x] of c) if(y>=yc-1e-6) xc=x;   // portée au repère de charge
+  if(h<=yc) return xc;
+  for(let i=1;i<c.length;i++){const [y1,x1]=c[i-1], [y2,x2]=c[i]; if(h<=y1&&h>=y2) return y1===y2?Math.max(x1,x2):x1+(x2-x1)*(y1-h)/(y1-y2);}
+  return xc;}
+const klaasHDef=()=>{const hs=S.roofs.map(r=>parseFloat(String(r.haut||'').replace(',','.'))).filter(v=>v>0); return hs.length?Math.round((Math.max(...hs)+1)*2)/2:10;};   // toit le plus haut + 1 m
+function klaasOf(o){const km=KLAAS[o.km]?o.km:'k950', K=KLAAS[km], kp=K.p[o.kp]?o.kp:'p200', h=o.hp>0?o.hp:klaasHDef(); return {km,K,kp,h,auto:!(o.hp>0),R:klaasPortee(km,kp,h)};}
+const mTxt=v=>String(Math.floor(v*2)/2).replace('.',',');   // arrondi à 50 cm en dessous
+const klaasTxt=o=>{const q=klaasOf(o); return q.R?`portée ≈ ${mTxt(q.R)} m à ${mTxt(q.h)} m de haut (${PANIERS[q.kp]})`:`hors de portée à ${mTxt(q.h)} m de haut`;};
+const klaasNoms=()=>[...new Set(S.objs.filter(o=>o.t==='grue_nac').map(o=>{const q=klaasOf(o); return q.K.n+' '+q.K.h+(q.R?', portée ≈ '+mTxt(q.R)+' m':'');}))];
 const ZONE_COUL=[['#FF1744','rouge'],['#FF6D00','orange'],['#FFD600','jaune'],['#00E676','vert'],['#00E5FF','cyan'],['#2979FF','bleu'],['#D500F9','violet'],['#FF4081','rose']];   // couleurs du bord d'une zone de travail
 /* Ce qui est posé sur le plan pré-coche la réponse correspondante dans l'analyse. */
-const PLAN2AN={filet_sf:['epc','filet_sousface'],echelle:['acces','echelle'],echaf:['acces','echaf_pied'],crino:['acces','crinoline'],escalier:['acces','escalier'],nacelle:['epc','nacelle'],gc:['epc','gc_temp'],gc_ex:['epc','gc_permanent'],acrotere:[['epc','acrotere'],['chemin','terrasse_protegee']]};
+const PLAN2AN={grue_nac:['epc','nacelle_couvreur'],filet_sf:['epc','filet_sousface'],echelle:['acces','echelle'],echaf:['acces','echaf_pied'],crino:['acces','crinoline'],escalier:['acces','escalier'],nacelle:['epc','nacelle'],gc:['epc','gc_temp'],gc_ex:['epc','gc_permanent'],acrotere:[['epc','acrotere'],['chemin','terrasse_protegee']]};
 
 const SRC={
   ign:{n:'IGN',max:19,url:'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}',att:'© IGN'},
@@ -1776,14 +1802,22 @@ function needsTag(o){const T=TOOLS[o.t]; if(!T||T.num) return false; return T.k=
 function refMap(){const m={}; let i=0; S.objs.forEach(o=>{if(needsTag(o)) m[o.id]=letterOf(i++);}); return m;}
 function tagBadge(x,y,s,u){const fs=u*1.25, w=u*(1.1+.85*String(s).length);
   return `<g pointer-events="none"><rect x="${x-w/2}" y="${y-fs*.85}" width="${w}" height="${fs*1.7}" rx="${u*.45}" fill="#fff" stroke="#1b1b1b" stroke-width="${u*.18}"/><text x="${x}" y="${y}" font-family="Arial,Helvetica,sans-serif" font-size="${fs}" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">${esc(s)}</text></g>`;}
+const klaasT=o=>{const q=klaasOf(o); return Object.assign({},TOOLS[o.t],{w:q.K.L,h:q.K.W,lab:q.K.n+' '+q.K.h});};
 function drawObj(o,u,sel,num){
   if(TOOLS[o.t].k!=='veh'&&o.s) u*=o.s;   // taille réglée sur cet élément
-  const T=TOOLS[o.t].rect&&o.c?Object.assign({},TOOLS[o.t],{c:o.c}):TOOLS[o.t], F=S.frozen, m=mppEff()||(60/F.w/(F.z||1));     // sans échelle connue : l'image est supposée faire 60 m de large
+  const T=TOOLS[o.t].klaas?klaasT(o):TOOLS[o.t].rect&&o.c?Object.assign({},TOOLS[o.t],{c:o.c}):TOOLS[o.t], F=S.frozen, m=mppEff()||(60/F.w/(F.z||1));     // sans échelle connue : l'image est supposée faire 60 m de large
   let h=`<g class="obj" data-id="${o.id}">`;
   if(T.k==='veh'){
     // à l'échelle réelle ; plancher de 2,5 % de l'image seulement sur les vues très larges
     const kMin=Math.max(1,2.5*(F.w/100)/(T.w/m)), w=T.w/m*kMin, hh=T.h/m*kMin, ls=hh*.9, lx=-w*.11;
-    if(T.reach) h+=`<circle cx="${o.x}" cy="${o.y}" r="${T.reach/m}" fill="rgba(255,109,0,.12)" stroke="${T.c}" stroke-width="${u*.25}" stroke-dasharray="${u*.9} ${u*.6}" pointer-events="none"/>`;
+    const clip=`<clipPath id="kc_${o.id}"><rect x="0" y="0" width="${F.w}" height="${F.h}"/></clipPath>`;   // le cercle de portée reste dans l'image, à l'écran comme à l'impression
+    if(T.reach) h+=clip+`<g clip-path="url(#kc_${o.id})"><circle cx="${o.x}" cy="${o.y}" r="${T.reach/m}" fill="rgba(255,109,0,.12)" stroke="${T.c}" stroke-width="${u*.25}" stroke-dasharray="${u*.9} ${u*.6}" pointer-events="none"/></g>`;
+    if(T.klaas&&mppEff()){const q=klaasOf(o), a=(o.r||0)*Math.PI/180, d=-w/2+q.K.ax/m*kMin, cx=o.x+d*Math.cos(a), cy=o.y+d*Math.sin(a), R=q.R/m;   // cercle centré sur l'axe de rotation de la grue
+      if(R>0){const dx=F.w/2-cx, dy=F.h/2-cy, dl=Math.hypot(dx,dy)||1, ux=dl>1?dx/dl:Math.SQRT1_2, uy=dl>1?dy/dl:-Math.SQRT1_2, ex=cx+R*ux, ey=cy+R*uy;   // rayon tracé vers le centre de l'image : la cote reste visible
+        h+=clip+`<g clip-path="url(#kc_${o.id})" pointer-events="none"><circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(255,171,0,.10)" stroke="${T.c}" stroke-width="${u*.32}" stroke-dasharray="${u*1.3} ${u*.7}"/>`
+          +`<path d="M${cx},${cy}L${ex},${ey}" stroke="${T.c}" stroke-width="${u*.2}" stroke-dasharray="${u*.6} ${u*.4}"/>`
+          +txt((cx+ex)/2,(cy+ey)/2-u*.9,mTxt(q.R)+' m',u*1.25)+'</g>';}
+      h+=`<circle cx="${cx}" cy="${cy}" r="${u*.45}" fill="${T.c}" stroke="#fff" stroke-width="${u*.15}" pointer-events="none"/>`;}
     if(T.umd){const cw=w/T.umd;   // UMD : un compartiment par sas, côté sale en orange, côté propre en bleu
       h+=`<g transform="translate(${o.x},${o.y}) rotate(${o.r||0})"><rect x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}" fill="#fff" stroke="${sel?'#ffe600':T.c}" stroke-width="${u*(sel?.5:.28)}"/>`;
       for(let i=0;i<T.umd;i++) h+=`<rect x="${-w/2+i*cw}" y="${-hh/2}" width="${cw}" height="${hh}" fill="${i===0?'#FF8A80':i===T.umd-1?'#80D8FF':'#F3E5F5'}" stroke="${T.c}" stroke-width="${u*.14}"/>`;
@@ -1792,7 +1826,7 @@ function drawObj(o,u,sel,num){
       <rect x="${w/2-w*.22}" y="${-hh/2}" width="${w*.22}" height="${hh}" rx="${hh*.12}" fill="${T.c}"/>
       <image href="${LOGO}" x="${lx-ls/2}" y="${-ls/2}" width="${ls}" height="${ls}" transform="rotate(${-(o.r||0)} ${lx} 0)" pointer-events="none"/></g>`;
     const vy=o.y-Math.max(w,hh)/2-u*1.2;
-    h+=REFS?(REFS[o.id]?tagBadge(o.x,vy,REFS[o.id],u):''):txt(o.x,vy,(o.label||T.lab||T.n)+(T.reach&&F.mpp?' · portée ≈ '+T.reach+' m':''),u*1.35);
+    h+=REFS?(REFS[o.id]?tagBadge(o.x,vy,REFS[o.id],u):''):txt(o.x,vy,(o.label||T.lab||T.n)+(T.reach&&F.mpp?' · portée ≈ '+T.reach+' m':'')+(T.klaas?(klaasOf(o).R?' · portée ≈ '+mTxt(klaasOf(o).R)+' m':' · hors de portée'):''),u*1.35);
   }else if(T.cone){
     const r=u*1.15;
     if(sel) h+=`<circle cx="${o.x}" cy="${o.y}" r="${r+u*.7}" fill="none" stroke="#ffe600" stroke-width="${u*.5}"/>`;
@@ -1857,6 +1891,7 @@ function legItem(t,M){const T=TOOLS[t], e=M[t];
   if(T.warn){const l=S.objs.filter(o=>o.t===t), noms=[...new Set(l.map(o=>(o.label||'').trim()).filter(Boolean))], sans=l.filter(o=>!(o.label||'').trim()).length;   // risques : on liste leurs noms
     return (l.length>1?'Risques':'Risque')+' : '+[...noms,sans?sans+' non nommé'+(sans>1?'s':''):''].filter(Boolean).join(' · ');}
   if(t==='secu') return secuTxt(M); if(T.heras) return herasTxt(M,t);
+  if(T.klaas) return 'Camion-grue nacelle : '+klaasNoms().join(' · ')+' (abaque Klaas)';
   if(T.area) return T.n+' : '+(isNaN(e.area)||e.area==null?e.n+' zone(s)':fmtN(e.area)+' m²');
   return T.n+' : '+(T.k==='line'?(isNaN(e.len)?e.n+' tracé(s)':Math.round(e.len)+' m'):e.n);}
 function swatch(t,cc){const T=TOOLS[t], c=cc||T.c;
@@ -1878,6 +1913,7 @@ function mesureOf(o){const T=TOOLS[o.t], k=mppEff();
   if(T.k==='line'){const L=lenOf(o); if(L===null) return 'échelle inconnue'; return L+' m'+(T.heras?' · '+Math.max(1,up5(rawLen(o)*k/HERAS_LEN))+' panneaux':'');}
   if(T.umd) return String(T.w).replace('.',',')+' × '+String(T.h).replace('.',',')+' m';
   if(T.reach) return 'portée ≈ '+T.reach+' m';
+  if(T.klaas){const q=klaasOf(o); return q.K.n+' '+q.K.h+' · '+klaasTxt(o)+' — abaque Klaas, à confirmer avec le loueur';}
   return '';}
 const coulLeg=t=>{if(!TOOLS[t].rect) return TOOLS[t].c; const l=[...new Set(S.objs.filter(o=>o.t===t).map(o=>o.c||TOOLS[t].c))]; return l.length===1?l[0]:TOOLS[t].c;};   // zones d'une seule couleur : la légende la reprend
 function legendBlock(){const M=measures();
@@ -1896,6 +1932,13 @@ function legendBlock(){const M=measures();
   if(!rows.length) return '<p class="msg">Le plan est vide.</p>';
   return `<div class="scroll"><table class="legtab"><thead><tr><th>Repère</th><th>Symbole</th><th>Élément</th><th>Longueur, surface ou quantité</th><th>Commentaire</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${tot.length?`<p class="legtot"><b>Totaux :</b> ${tot.map(esc).join(' · ')}</p>`:''}`;}
 function renderLegend(){$('#legend').innerHTML=legendBlock();}
+/* camion-grue nacelle : modèle, panier et hauteur du plancher ; le cercle suit */
+function klaasBar(o){const q=klaasOf(o);
+  return `<span class="zcoul kgrp" role="group" aria-label="Modèle de nacelle"><span>Modèle</span>${Object.entries(KLAAS).map(([k,K])=>`<button type="button" class="kc${q.km===k?' on':''}" data-km="${k}" aria-pressed="${q.km===k}" title="${K.n}">${K.h}</button>`).join('')}</span>
+    <span class="zcoul kgrp" role="group" aria-label="Panier"><span>Panier</span>${Object.entries(PANIERS).map(([k,l])=>{const ok=!!q.K.p[k]; return `<button type="button" class="kc${q.kp===k?' on':''}" data-kp="${k}" aria-pressed="${q.kp===k}"${ok?'':` disabled title="Pas de panier 3 places sur la ${q.K.n}"`}>${l}</button>`;}).join('')}</span>
+    <span class="kh"><label for="kH">Plancher du panier à</label><input type="number" id="kH" inputmode="decimal" min="1" max="60" step="0.5" value="${q.h}"> m${q.auto?' <small>(toit le plus haut + 1 m)</small>':''}</span>
+    <span class="kres" id="kRes">${klaasRes(q)}</span>`;}
+const klaasRes=q=>(q.R?'Portée ≈ <b>'+mTxt(q.R)+' m</b>':'<b>Hors de portée</b> à cette hauteur')+' <small>· abaque Klaas, à confirmer avec le loueur (varie selon le porteur)</small>';
 function renderBar(){
   const bar=$('#bar'), o=S.objs.find(x=>x.id===selId);
   if(calib){bar.innerHTML=calib.pts.length<2?`<b>Échelle</b><span>Touchez le début puis la fin d’une longueur que vous connaissez (bord de toit, faîtage, longueur du bâtiment…).</span><button type="button" class="btn sm" data-a="echCancel">Annuler</button>`
@@ -1903,16 +1946,17 @@ function renderBar(){
     if(calib.pts.length===2) setTimeout(()=>{const i=$('#echM'); if(i) i.focus();},30); return;}
   if(line){bar.innerHTML=`<b>${TOOLS[line.t].n}</b><span>Touchez l’image pour poser chaque point, ou tirez le trait.</span><button type="button" class="btn sm pri" data-a="end">Terminer le tracé</button><button type="button" class="btn sm" data-a="cancel">Annuler</button>`; return;}
   if(o){const T=TOOLS[o.t], L=T.area?null:o.pts?lenOf(o):posteLen(o), A=T.area?mesureOf(o):'';
-    bar.innerHTML=`<b>${T.n}${L!==null?' · '+L+' m':''}${A?' · '+A:''}</b>${T.rect?`<span class="zcoul" role="group" aria-label="Couleur du bord"><span>Bord</span>${ZONE_COUL.map(([c,n])=>`<button type="button" class="zc${(o.c||T.c)===c?' on':''}" data-zc="${c}" style="background:${c}" title="${n}" aria-label="Bord ${n}" aria-pressed="${(o.c||T.c)===c}"></button>`).join('')}</span>`:''}<input type="text" id="objLabel" aria-label="Texte affiché sur le plan" placeholder="${o.t==='poste'?'Tâche à ce poste (ex : nettoyage canalisation)':T.rect?'Nom de la zone (ex : dépose des plaques)':T.warn?'Nom du risque (ex : électrique, pression)':'Texte à écrire sur le plan'}" value="${esc(o.label||'')}"${T.warn?' list="risqueNoms"':''}>${T.warn?`<datalist id="risqueNoms">${RISQUES_NOMS.map(n=>`<option value="${n}">`).join('')}</datalist>`:''}${o.t==='poste'?'<span class="pre">Bulle : glissez-la pour la déplacer, tirez sa poignée blanche pour l’élargir ou la rétrécir.</span>':''}${o.pts?`<span class="pre">${T.rect?'Coins : largeur et longueur · carrés : un seul côté · intérieur : déplacer.':isLdv(o.t)?'Points blancs : glissez-les sur un ancrage pour les accrocher.':'Points blancs : glissez-les pour modifier le tracé.'}</span>`:''}
+    bar.innerHTML=`<b>${T.n}${L!==null?' · '+L+' m':''}${A?' · '+A:''}</b>${T.rect?`<span class="zcoul" role="group" aria-label="Couleur du bord"><span>Bord</span>${ZONE_COUL.map(([c,n])=>`<button type="button" class="zc${(o.c||T.c)===c?' on':''}" data-zc="${c}" style="background:${c}" title="${n}" aria-label="Bord ${n}" aria-pressed="${(o.c||T.c)===c}"></button>`).join('')}</span>`:''}${T.klaas?klaasBar(o):''}<input type="text" id="objLabel" aria-label="Texte affiché sur le plan" placeholder="${o.t==='poste'?'Tâche à ce poste (ex : nettoyage canalisation)':T.rect?'Nom de la zone (ex : dépose des plaques)':T.warn?'Nom du risque (ex : électrique, pression)':'Texte à écrire sur le plan'}" value="${esc(o.label||'')}"${T.warn?' list="risqueNoms"':''}>${T.warn?`<datalist id="risqueNoms">${RISQUES_NOMS.map(n=>`<option value="${n}">`).join('')}</datalist>`:''}${o.t==='poste'?'<span class="pre">Bulle : glissez-la pour la déplacer, tirez sa poignée blanche pour l’élargir ou la rétrécir.</span>':''}${o.pts?`<span class="pre">${T.rect?'Coins : largeur et longueur · carrés : un seul côté · intérieur : déplacer.':isLdv(o.t)?'Points blancs : glissez-les sur un ancrage pour les accrocher.':'Points blancs : glissez-les pour modifier le tracé.'}</span>`:''}
       ${T.k==='veh'||o.pts||o.x2!=null?'<button type="button" class="btn sm" data-a="rl" aria-label="Tourner à gauche">⟲</button><button type="button" class="btn sm" data-a="rr" aria-label="Tourner à droite">⟳</button>':''}
       ${T.k!=='veh'?`<span class="szl"><label for="objSize">Taille</label><input type="range" id="objSize" min="40" max="250" step="10" value="${Math.round((o.s||1)*100)}"><output id="objSizeVal">${Math.round((o.s||1)*100)} %</output></span>`:''}
       <button type="button" class="btn sm" data-a="dup" title="Dupliquer (Ctrl+D). Ctrl+C puis Ctrl+V colle sous la souris.">Dupliquer</button>
       <button type="button" class="btn sm" data-a="del">Supprimer</button>`; return;}
-  bar.innerHTML=tool?`<b>${TOOLS[tool].n}</b><span>${TOOLS[tool].rect?'Tirez un rectangle sur le plan (ou touchez pour un rectangle standard). Ajustez ensuite ses côtés, puis choisissez la couleur du bord.':TOOLS[tool].k==='line'?(TOOLS[tool].area?'Touchez chaque angle de la zone, puis « Terminer le tracé » : la zone se ferme toute seule.':isLdv(tool)?'Touchez chaque ancrage (le trait s’y accroche) ou tirez le trait, puis « Terminer le tracé ».':'Touchez l’image point par point ou tirez le trait, puis « Terminer le tracé ».'):TOOLS[tool].cone?'Touchez l’image à chaque emplacement de cône.':tool==='poste'?'Touchez pour poser un poste. Restez appuyé et glissez pour marquer une zone (gouttière, faîtage).':TOOLS[tool].warn?'Touchez l’image à l’endroit du risque, puis donnez-lui un nom (électrique, pression…).':'Touchez l’image pour le poser.'}</span>`
+  bar.innerHTML=tool?`<b>${TOOLS[tool].n}</b><span>${TOOLS[tool].rect?'Tirez un rectangle sur le plan (ou touchez pour un rectangle standard). Ajustez ensuite ses côtés, puis choisissez la couleur du bord.':TOOLS[tool].k==='line'?(TOOLS[tool].area?'Touchez chaque angle de la zone, puis « Terminer le tracé » : la zone se ferme toute seule.':isLdv(tool)?'Touchez chaque ancrage (le trait s’y accroche) ou tirez le trait, puis « Terminer le tracé ».':'Touchez l’image point par point ou tirez le trait, puis « Terminer le tracé ».'):TOOLS[tool].cone?'Touchez l’image à chaque emplacement de cône.':tool==='poste'?'Touchez pour poser un poste. Restez appuyé et glissez pour marquer une zone (gouttière, faîtage).':TOOLS[tool].klaas?'Touchez l’image pour poser le camion. Le cercle montre jusqu’où va le panier (abaque Klaas) ; choisissez ensuite le modèle 36, 44 ou 52 m et le panier, et tournez le camion.':TOOLS[tool].warn?'Touchez l’image à l’endroit du risque, puis donnez-lui un nom (électrique, pression…).':'Touchez l’image pour le poser.'}</span>`
     :`<span>Choisissez un élément ${window.innerWidth>=1000?'à gauche':'ci-dessus'} puis touchez le plan. Glissez le fond pour recadrer.${S.frozen&&S.frozen.imported&&!S.frozen.mpp?' <b>Échelle de la photo inconnue :</b> « Tracer un repère » pour mesurer les longueurs.':''}</span>${S.objs.length?'<button type="button" class="btn sm" data-a="undo" style="margin-left:auto">Annuler le dernier</button>':''}`;
 }
 $('#bar').addEventListener('keydown',e=>{if(e.target.id==='echM'&&e.key==='Enter'){e.preventDefault(); calibOk();}});
-$('#bar').addEventListener('click',e=>{const zc=e.target.closest('[data-zc]');
+$('#bar').addEventListener('click',e=>{const zc=e.target.closest('[data-zc]'), kb=e.target.closest('[data-km],[data-kp]');
+  if(kb&&!kb.disabled){const g=S.objs.find(x=>x.id===selId); if(g){if(kb.dataset.km){g.km=S.klaasM=kb.dataset.km; if(!KLAAS[g.km].p[g.kp]) g.kp='p200';} else g.kp=S.klaasP=kb.dataset.kp; renderObjs(); renderBar(); save();} return;}   // modèle et panier, repris pour le camion suivant
   if(zc){const z=S.objs.find(x=>x.id===selId); if(z){z.c=zc.dataset.zc; S.zoneC=z.c; renderObjs(); renderBar(); save();} return;}   // couleur du bord, reprise pour la zone suivante
   const a=e.target.closest('[data-a]')?.dataset.a; if(!a) return; const o=S.objs.find(x=>x.id===selId);
   if(a==='echOk'){calibOk(); return;} if(a==='echRedo'){calib={pts:[]}; renderObjs(); renderBar(); return;} if(a==='echCancel'){calib=null; renderObjs(); renderBar(); return;}
@@ -1927,6 +1971,7 @@ $('#bar').addEventListener('click',e=>{const zc=e.target.closest('[data-zc]');
   renderObjs(); renderBar(); save();});
 $('#bar').addEventListener('input',e=>{const o=S.objs.find(x=>x.id===selId); if(!o) return;
   if(e.target.id==='objLabel'){o.label=e.target.value; renderObjs(); save();}
+  if(e.target.id==='kH'){const v=parseFloat(String(e.target.value).replace(',','.')); if(v>0) o.hp=v; else delete o.hp; renderObjs(); save(); const r=$('#kRes'); if(r) r.innerHTML=klaasRes(klaasOf(o));}
   if(e.target.id==='objSize'){o.s=+e.target.value/100; if(o.s===1) delete o.s; $('#objSizeVal').textContent=e.target.value+' %'; renderObjs(); save();}});
 const isLdv=t=>t==='ldv'||t==='ldv_ex', isAnc=t=>t==='ancrage'||t==='ancrage_ex';
 function snapAnc(p){let best=null, bd=unit()*2.6; S.objs.forEach(o=>{if(!isAnc(o.t)) return; const d=Math.hypot(o.x-p[0],o.y-p[1]); if(d<bd){bd=d; best=o;}}); return best;}
@@ -1951,7 +1996,7 @@ svg.addEventListener('pointerdown',e=>{
   if(g&&g.dataset.id){const o=S.objs.find(x=>x.id===g.dataset.id); if(o){const hd=e.target.dataset.h||''; selId=o.id;
     drag={o,p,ox:o.x,oy:o.y,ox2:o.x2,oy2:o.y2,pts:o.pts&&o.pts.map(q=>q.slice()),stretch:hd==='end',vtx:hd[0]==='v'?+hd.slice(1):null,edge:hd[0]==='e'?+hd.slice(1):null,lbox:hd==='lbox',lw:hd==='lw',olx:o.lx||0,oly:o.ly||0,left:hd==='lw'?labelGeom(o).x0:0}; try{svg.setPointerCapture(e.pointerId);}catch(err){} renderObjs(); renderBar(); return;}}
   if(tool){const T=TOOLS[tool];
-    const o={id:uid(),t:tool,x:p[0],y:p[1],r:0,label:''}; S.objs.push(o); selId=o.id;
+    const o={id:uid(),t:tool,x:p[0],y:p[1],r:0,label:''}; if(T.klaas){o.km=S.klaasM||'k950'; o.kp=KLAAS[o.km].p[S.klaasP]?S.klaasP:'p200';} S.objs.push(o); selId=o.id;
     drag={o,p,ox:o.x,oy:o.y,stretch:tool==='poste',focus:!!T.ask}; try{svg.setPointerCapture(e.pointerId);}catch(err){}
     renderObjs(); renderBar(); save(); return;}
   selId=null; drag={pan:true,p,last:[0,0]}; try{svg.setPointerCapture(e.pointerId);}catch(err){} svg.style.cursor='grabbing'; renderObjs(); renderBar();
@@ -2318,7 +2363,7 @@ function materielsPdp(){const a=S.an, has=(g,id)=>(a[g].sel||[]).includes(id), l
   if(has('epc','gc_permanent')) add('gc_site','Garde-corps permanents du site',['eu'],'Bon état vérifié lors de l’inspection commune');
   if(has('epc','gc_temp')) add('gc_temp','Garde-corps temporaires',['ee'],'Montage selon la notice du fabricant, contrôle visuel chaque jour');
   if(has('epc','filet_sousface')||has('epc','filet_periph')) add('filets','Filets de sécurité',['ee'],'Pose par du personnel formé, contrôle avant chaque utilisation');
-  if(has('epc','nacelle_couvreur')) add('nacelle_couvreur','Nacelle de couvreur sur camion-grue',['ee'],'VGP de la grue et du panier à jour ; grutier titulaire d’une autorisation de conduite ; harnais attaché au panier ; utilisation selon la notice');
+  if(has('epc','nacelle_couvreur')) add('nacelle_couvreur','Nacelle de couvreur sur camion-grue'+(klaasNoms().length?' ('+klaasNoms().join(' · ')+')':''),['ee'],'VGP de la grue et du panier à jour ; grutier titulaire d’une autorisation de conduite ; harnais attaché au panier ; utilisation selon la notice');
   if(has('epc','nacelle')||M.nacelle) add('nacelle','Nacelle (PEMP)',['ee'],'Vérification générale périodique (VGP) à jour ; conducteur titulaire d’une autorisation de conduite');
   if(has('chemin','chemin_provisoire')||M.secu) add('secu','Chemin de marche Sécuriplac / platelage',['ee'],'Montage selon la notice du fabricant, contrôle avant chaque utilisation');
   if(has('chemin','echelle_toit')) add('echelle_toit','Échelle de toit',['ee'],'Contrôle visuel, accrochage au faîtage vérifié');
@@ -2682,8 +2727,8 @@ function pdfJpeg(pages,W){   // PDF minimal : une image JPEG par page A4 paysage
 let STAGE_N=0;
 function fillStages(root){if(!S.frozen) return;
   root.querySelectorAll('.synthStage').forEach(st=>{const c=svg.cloneNode(true), sx='st'+(++STAGE_N)+'_'; c.removeAttribute('id');
-    c.querySelectorAll('pattern[id]').forEach(pt=>{const o=pt.id; pt.id=sx+o; c.querySelectorAll(`[fill="url(#${o})"]`).forEach(e=>e.setAttribute('fill',`url(#${sx+o})`));});   // maillage du filet : un motif propre à chaque copie du plan
-    c.querySelectorAll('[id]:not(pattern)').forEach(x=>x.removeAttribute('id')); c.removeAttribute('style'); c.style.pointerEvents='none'; st.appendChild(c);});}
+    c.querySelectorAll('pattern[id],clipPath[id]').forEach(pt=>{const o=pt.id; pt.id=sx+o; c.querySelectorAll(`[fill="url(#${o})"]`).forEach(e=>e.setAttribute('fill',`url(#${sx+o})`)); c.querySelectorAll(`[clip-path="url(#${o})"]`).forEach(e=>e.setAttribute('clip-path',`url(#${sx+o})`));});   // maillage du filet, découpe des cercles de portée : propres à chaque copie du plan
+    c.querySelectorAll('[id]:not(pattern):not(clipPath)').forEach(x=>x.removeAttribute('id')); c.removeAttribute('style'); c.style.pointerEvents='none'; st.appendChild(c);});}
 function renderSynth(){
   const v=S.view=vueCourante(); $('#feu').hidden=v!=='devis';
   document.body.dataset.lt=S.legTable?'1':'0'; $('#printName').textContent=VIEWS.find(x=>x[0]===v)[1];
