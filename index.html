@@ -153,23 +153,34 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none;b
 @media (min-width:1000px){
   body[data-step="2"] main,body[data-step="2"] .steps .in,body[data-step="2"] .band .in{max-width:min(1880px,100%)}
   body[data-step="2"] #s2>.card{padding:12px 16px 14px} body[data-step="2"] #s2>.card>h2,body[data-step="2"] #s2 .card>p.intro{display:none}
-  .planwrap{display:grid;grid-template-columns:clamp(300px,24vw,340px) minmax(0,1fr);gap:16px;align-items:start}
+  .planwrap{display:grid;grid-template-columns:clamp(196px,13.5vw,226px) minmax(0,1fr);gap:12px;align-items:start}
   /* colonne d'outils : tout tient dans la fenêtre, sans barre de défilement (réduite automatiquement si l'écran est bas) */
   .planwrap .tools{position:sticky;top:calc(var(--stepsH,60px) + 8px);gap:10px;padding:0}
-  .tools .palette{flex-direction:column;gap:6px}
-  .tools .pgroup{flex-basis:auto;gap:4px}
-  .tools .pgroup>span{flex-basis:100%;margin:0;font-size:10px;line-height:1.25}
-  .tools .tool{font-size:12.5px;min-height:27px;padding:2px 7px;gap:5px}
-  .tools .amhead{min-height:28px;padding:2px 10px 2px 7px}
+  .tools .palette{flex-direction:column;gap:5px}
+  .tools .pgroup{flex-basis:auto;gap:3px}
+  .tools .pgroup>span{flex-basis:100%;margin:0;font-size:9px;line-height:1.2}
+  .tools .tool{font-size:11.5px;min-height:23px;padding:1px 6px;gap:4px;border-width:1px;border-radius:5px}
+  .tools .tool i{width:10px;height:10px} .tools .tool i.l{width:14px;height:3px} .tools .tool i.b{width:13px;height:8px}
+  .tools .tool svg{height:14px;width:auto}
+  .tools .amhead{min-height:23px;padding:1px 8px 1px 5px;font-size:10px;gap:5px} .tools .amhead svg:not(.chev){height:16px;width:auto}
   .tools .pgroup>span.amhint{display:none} .tools .amrow{margin:0 0 0 6px;padding:4px 6px}
-  .tools .planctl{flex-direction:column;align-items:stretch;gap:6px;padding-top:8px;border-top:1px solid var(--trait)}
-  .tools .planctl .pc{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:2px 6px}
-  .tools .planctl .pc:first-child{grid-template-columns:72px minmax(0,1fr) auto auto}
-  .tools .planctl label{font-size:9.5px;line-height:1.2} .tools .planctl input[type=range]{width:100%;min-width:0}
-  .tools .planctl output{min-width:36px;text-align:right;font-size:12.5px}
-  .tools .planctl .minis{grid-column:2/4;justify-self:start;display:flex;flex-wrap:wrap;gap:4px}
-  .tools .planctl .btn.sm{padding:2px 8px;min-height:26px;font-size:12.5px}
+  .tools .planctl{flex-direction:column;align-items:stretch;gap:5px;padding-top:7px;border-top:1px solid var(--trait)}
+  .tools .planctl .pc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 6px}   /* intitulé au-dessus, réglage dessous : tient dans la colonne étroite */
+  .tools .planctl .pc:first-child{grid-template-columns:minmax(0,1fr) auto auto}
+  .tools .planctl .pc>label{grid-column:1/-1;font-size:9px;line-height:1.3} .tools .planctl input[type=range]{width:100%;min-width:0}
+  .tools .planctl output{min-width:34px;text-align:right;font-size:11.5px}
+  .tools .planctl .minis{grid-column:1/-1;justify-self:start;display:flex;flex-wrap:wrap;gap:4px}
+  .tools .planctl .btn.sm{padding:1px 7px;min-height:23px;font-size:11.5px}
   .work .bar{min-height:40px;font-size:14px} .work .bar>span:first-child{flex:1 1 280px}
+  /* colonne d'outils réduite à des pastilles : le plan prend presque toute la largeur */
+  .railbtn{align-self:flex-start;padding:1px 8px;min-height:23px;font-size:11.5px}
+  .planwrap.rail{grid-template-columns:78px minmax(0,1fr)}
+  .rail .tools .palette{gap:5px} .rail .tools .pgroup>span{display:none} .rail .tools .pgroup+.pgroup{border-top:1px solid var(--trait);padding-top:5px}
+  .rail .tools .tool{width:35px;min-height:26px;padding:0;justify-content:center} .rail .tools .tool .tl,.rail .amhead .tl,.rail .amhead .chev,.rail .planctl{display:none}
+  .rail .tools .tool i{width:13px;height:13px} .rail .tools .tool i.l{width:17px;height:4px} .rail .tools .tool i.b{width:16px;height:10px}
+  .rail .amhead{width:73px;justify-content:center;padding:1px} .rail .tools .amrow{margin:0;padding:3px 0;border:0;background:none}
+}
+@media (max-width:999px){.railbtn{display:none}
 }
 .planctl{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;font-size:14px}
 .planctl .pc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -182,6 +193,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--rouge);outline:none;b
 .stage svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .stage svg .obj{cursor:grab}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:0;padding:0;list-style:none}
+#legend:not(:empty){padding-top:6px}
+.zcoul{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap} .zcoul>span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--encre-2);margin-right:2px}
+.zc{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);padding:0;cursor:pointer} .zc.on{box-shadow:0 0 0 2.5px var(--encre)}
 #legend .legend{font-size:12.5px;gap:3px 14px} #legend .legend i{width:10px;height:10px}
 #legend table{font-size:12.5px} #legend th{font-size:10px;padding:3px 6px} #legend td{padding:3px 6px;vertical-align:middle} #legend .legtab svg{height:15px;width:auto} #legend .tagref{font-size:11.5px;padding:0 4px;min-width:20px;border-width:1px} #legend .pnum{width:19px;height:19px;font-size:11px} #legend .legtot{font-size:12.5px;margin-top:4px}
 .legend li{display:flex;align-items:center;gap:7px}
@@ -672,6 +686,7 @@ h3.sub{margin:18px 0 0;font:700 16px var(--titre);color:var(--rouge-fonce)}
     <div id="planEmpty" class="empty" hidden>L’image n’est pas encore figée. Revenez à l’étape 1, cadrez la vue puis touchez « Figer l’image ».</div>
     <div id="planWrap" class="planwrap">
       <aside class="tools noprint" id="planTools" aria-label="Éléments à poser et réglages du plan">
+      <button type="button" class="btn sm railbtn noprint" id="railBtn" aria-pressed="false"></button>
       <div class="palette noprint" id="palette"></div>
       <div class="planctl noprint" id="planCtl">
         <span class="pc"><label for="rotRange">Orientation</label><input type="range" id="rotRange" min="-180" max="180" step="1" value="0"><output id="rotVal">0°</output><button type="button" class="btn sm" id="rotNorth" title="Remettre le nord en haut">Nord ↑</button></span>
@@ -910,38 +925,40 @@ const OPT={
 const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAADAFBMVEVMaXHy9fTv8e/w9PXm5ubw8vHw8vHMw8Xf3d/5+vpGSEo2QEbx9fXs7+rXBgjz9vfw9/aepKjy9vaKjpD2+/qmq656gofw9vbii4xHUVeXmZvCw8LX2tvDx8vx/PaTlpv0+/qrrK6oqq66u7u3u7/6/fjUiIn+3dZNT072+/ne4ODOz9D6/fOKkJJiZWXYr7PgjohYWVjPjYvrlY+TkpV3eXlIS0r83dXR09Rqa2zGys1cYGCdnaHT1deif4c4ODnc292wtbfAi4f61NLU1dWwi5NbXV1vcnPe4OCzhoPJrqtUV1aepKj52s8+QUHIiYvDxcWGe3uxtbf28utjZGO8urv7+O/33t3dycSJfoeVlZXqxL715+LieX52dnh9fX2bcW/ZoqL9AQE2Rk45SFHfAgNCUVrvICA8RUzlAgOeAQL2ICL5AQE8TFVzfYXZAgKSAQGMAgKJkpn1AgLvAgKrAQJATVZHVV7BAgLGAwK2AQK7AgLTAgLrHR5rd31VYGilAgOSmaBbZm+EjpXPAQJQXWfKAwS4vsRhbnfrAgPxHBqGAQGOlp3zIh7lGxq1u7+iqa2mrLCXAgJveoFmdHx/ipJncHext7yVnaRMW2NKV2HQCgx/AQFjam+wAgF6AQKaoaiqsLN6hY3yIyR2gYq8w8hVYm5caXRtAQF+h427vsE+SVH8ICP6HBxSWmHCx8pzAgJHTVCutLc3PEDHy873DQrkXV8/QkRbY2qepazfFhbeDg3XERPvEQxkAQHXICb4ExQuMzmfpajyExPmEA/P1NY2NjtPVVZaAgJSBQRKAgL8BgsiJCYYHR5BAgFucHTqCwkrMDEBBgecn6KhMC7mJzEPEhWac3TsFxbrJyOLFRWHjI8xOEC4HCCrExjVU1fIIyZ1YGAnKyucExaFaGteDA/UPUDEVVSnsrh5EBM0BgRFPDtsUVyxKipORkVaSlKpQ0TFEBDMpKxZWVtpDw+/lp9iUUhFKR3Og4I3MjBHCw0tOzlYOjL1xL06DgvgMUhtHXYBAAAA/HRSTlMAGhIuBQoOAQIUBv4mCP4fPd40xEU7/lDi/sH8/q+D4Fzfvf7BctvG9Wf+/o/e9v769Pf8/fST1dz1nfzNq/yU39D7r33+k/LF+LSU7fCUzsL9T6qVj76Z/vKj0Pf+jKLN8//////////////////////////////////////////////////////////////////////////////////////////////////+//////////////////////////////////////////////////////////////////////////////////////7///////////////////53HnDzAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAWRklEQVR42r1bC1xV9Zbe7322nMM5nE6eS3gR9TINRl0HdfSqNV61udrYjNX0uo+Z+Zl4RFAi0HjmI6SA8FWBiUJFDxVRCclU6KIoPgsccQQzvWZpL0unbuate2e+9f/vfTgoKcrjE9GDwvr2Wuv/rcfeRxBuDIpuUxVF0QXF0ByKarPpQu/CJhhupzsy0hsRFekyVEnpXQaKQxJFe9T4Xw4dMvSXjzwUJdrwRd3WW9YFw2m4XJ7xfzhzITu7uPiPb/81WnTKhgNh6RUONsUu2j3RQ88UZ8bFBgfHJibW/GG81xsRabdpSu/43+2KemhoDWzHJmZmJmYGxxa/favXEy6rWu+EQHPLDwwtjouLjc3MzgxmyDl5b5Rs6IbR8+Z1RTPssB8bnA3k5OQUFwcHb98OBtF2m2Hvaeu64DBkORzXH5sD69nZmSBQXLOdMfCKNsXWCwFwRg6piYuNi0P8QSCT29++Pfjt8eEuwab3pCDAxZLbHT2kJjY3jhIwEQgOrqmp2bYLCH77VpeuSQ46jD1CQhdEl9srRw+ticvNJfOxBFz7NsKu2lowcEoRTtWh9ZQTVFEOx/mLS0mBA+LicuOApqZdLS2Lgdrq+u1v3yrbo2RBU3uKgUbXn9tEpnOTE5JTgOr6lpa8vKysxYvr6+GDER6PIfSEILJLkkTYb4qNS8nNzU1JSGaorqvPKyjIiweHuvp6RMGrCXajB5LAoQtOV/iQC7m5iXF05cm4/uSEhOTq6ro8MIiP9xXkMQYjZMkr6t1NwGFoiiJFQn/iKPa4fjgABKYyAr7WgoKCigpiUEun0c2KYzeWR12QI5xOZ/SQC8FxpAC5KQhAyoGpoLBt24E6OKBiPSG+oq6azoKsinQQHGr3JZ/hkOXIoReKE1H74uJSePhTEg7UHDu/uC6vguyXgUB8HmMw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';
 
 /* Éléments du plan. k : veh = véhicule à l'échelle · pt = pastille · line = tracé · txt = texte */
-const TOOLS={
-  camion:{g:'Installation',n:'Camion',k:'veh',c:'#1f4e79',w:7,h:2.5},
-  nacelle:{g:'Installation',n:'Nacelle (poste de travail)',p:'Nacelle',k:'veh',c:'#d35400',w:6.5,h:2.3,reach:10,lab:'Nacelle'},
-  balisage:{g:'Installation',n:'Cône de balisage',p:'Cône',k:'pt',c:'#ef6c00',cone:1},
-  heras_ch:{g:'Installation',n:'Barrière Heras',p:'Heras',k:'line',c:'#37474f',sw:.9,dash:[.35,.55],short:'Heras',heras:1},   // balisage du chantier : même tracé et mêmes panneaux de 3,50 m que la barrière de la zone amiante
-  echelle:{g:'Accès',n:'Échelle',k:'pt',c:'#0b7a75',code:'ÉCH'},
-  echaf:{g:'Accès',n:'Échafaudage',k:'line',c:'#5d4037',sw:1.1,dash:[.5,.5],short:'Échaf.'},
-  crino:{g:'Accès',n:'Crinoline',k:'pt',c:'#0b7a75',code:'CRI'},
-  escalier:{g:'Accès',n:'Escalier ext.',k:'pt',c:'#0b7a75',code:'ESC'},
-  acces:{g:'Accès',n:'Autre accès',k:'pt',c:'#0b7a75',code:'ACC',ask:1},
-  saut:{g:'Accès',n:'Saut de loup (passage entre toits)',p:'Saut de loup',k:'pt',c:'#0b7a75',code:'SDL'},   // franchissement d'un toit à l'autre : passerelle avec garde-corps, chiffrée
-  levage:{g:'Levage',n:'Grue / moyen de levage',p:'Grue / levage',k:'pt',c:'#6a1b9a',code:'LEV',ask:1},
-  poste:{g:'Postes',n:'Poste de travail',k:'pt',c:'#C0392B',num:1,ask:1},
-  texte:{g:'Postes',n:'Texte libre',p:'Texte',k:'txt',c:'#7a8590',ask:1},
+const TOOLS={   // couleurs vives, par famille : installation = oranges, accès = cyans, levage = violet, postes = rouges et roses, existant = bleus, à créer = verts, amiante = magentas
+  camion:{g:'Installation',n:'Camion',k:'veh',c:'#FF3D00',w:7,h:2.5},
+  nacelle:{g:'Installation',n:'Nacelle (poste de travail)',p:'Nacelle',k:'veh',c:'#FF6D00',w:6.5,h:2.3,reach:10,lab:'Nacelle'},
+  balisage:{g:'Installation',n:'Cône de balisage',p:'Cône',k:'pt',c:'#FF9100',cone:1},
+  heras_ch:{g:'Installation',n:'Barrière Heras',p:'Heras',k:'line',c:'#FF4081',sw:.9,dash:[.35,.55],short:'Heras',heras:1},   // balisage du chantier : même tracé et mêmes panneaux de 3,50 m que la barrière de la zone amiante
+  echelle:{g:'Accès',n:'Échelle',k:'pt',c:'#00BFA5',code:'ÉCH'},
+  echaf:{g:'Accès',n:'Échafaudage',k:'line',c:'#00E5FF',sw:1.1,dash:[.5,.5],short:'Échaf.'},
+  crino:{g:'Accès',n:'Crinoline',k:'pt',c:'#00B8D4',code:'CRI'},
+  escalier:{g:'Accès',n:'Escalier ext.',k:'pt',c:'#1DE9B6',fg:'#00352c',code:'ESC'},
+  acces:{g:'Accès',n:'Autre accès',k:'pt',c:'#00ACC1',code:'ACC',ask:1},
+  saut:{g:'Accès',n:'Saut de loup (passage entre toits)',p:'Saut de loup',k:'pt',c:'#18FFFF',fg:'#00363a',code:'SDL'},   // franchissement d'un toit à l'autre : passerelle avec garde-corps, chiffrée
+  levage:{g:'Levage',n:'Grue / moyen de levage',p:'Grue / levage',k:'pt',c:'#AA00FF',code:'LEV',ask:1},
+  poste:{g:'Postes',n:'Poste de travail',k:'pt',c:'#FF1744',num:1,ask:1},
+  zone_travail:{g:'Postes',n:'Zone de travail',p:'Zone',k:'line',c:'#FF1744',sw:.5,area:1,rect:1,short:'Zone',ask:1},   // rectangle tiré sur le plan, côtés réglables, couleur du bord au choix
+  texte:{g:'Postes',n:'Texte libre',p:'Texte',k:'txt',c:'#F50057',ask:1},
   risque:{g:'Risques',n:'Risque signalé',p:'Risque',k:'pt',c:'#FFCC00',warn:1,ask:1},   // triangle jaune « ! », nommé (électrique, pression…)
-  ancrage_ex:{g:'Existant',n:'Ancrage existant',p:'Ancrage',k:'pt',c:'#111111',small:1},
-  ldv_ex:{g:'Existant',n:'Ligne de vie existante',p:'Ligne de vie',k:'line',c:'#111111',sw:.5,dash:[1.6,.8],short:'Ligne de vie existante'},
-  gc_ex:{g:'Existant',n:'Garde-corps existant',p:'Garde-corps',k:'line',c:'#111111',sw:.7,short:'Garde-corps existant'},
-  acrotere:{g:'Existant',n:'Acrotère ≥ 1,10 m (protection collective)',p:'Acrotère',k:'line',c:'#5f6368',sw:1.3,short:'Acrotère ≥ 1,10 m'},   // à 1,10 m ou plus, l'acrotère vaut protection collective : rien à chiffrer
-  ancrage:{g:'À créer',n:'Ancrage à créer',p:'Ancrage',k:'pt',c:'#13a538',small:1},
-  ldv:{g:'À créer',n:'Ligne de vie à créer',p:'Ligne de vie',k:'line',c:'#13a538',sw:.5,dash:[1.6,.8],short:'Ligne de vie à créer'},
-  gc:{g:'À créer',n:'Garde-corps à créer',p:'Garde-corps',k:'line',c:'#13a538',sw:.7,short:'Garde-corps à créer'},
-  secu:{g:'À créer',n:'Sécuriplac / plaque de répartition',p:'Sécuriplac',k:'line',c:'#d3d8dc',edge:'#4f575d',sw:.6,short:'Sécuriplac',plate:1},
-  filet_sf:{g:'À créer',n:'Filet en sous-face (zone)',p:'Filet sous-face',k:'line',c:'#13a538',sw:.4,area:1,net:1,short:'Filet sous-face'},   // zone tracée point par point : surface calculée pour le devis
-  heras:{g:'Amiante',n:'Barrière Heras (zone amiante)',p:'Heras',k:'line',c:'#37474f',sw:.9,dash:[.35,.55],short:'Heras',heras:1},
-  zone_sale:{g:'Amiante',n:'Zone sale',p:'Zone sale',k:'line',c:'#d84315',sw:.45,area:1,short:'Zone sale'},
-  zone_propre:{g:'Amiante',n:'Zone propre',p:'Zone propre',k:'line',c:'#1565c0',sw:.45,area:1,short:'Zone propre'},
-  umd3:{g:'Amiante',n:'UMD 3 sas',p:'UMD 3 sas',k:'veh',c:'#455a64',w:UMD_DIM[3][0],h:UMD_DIM[3][1],umd:3,lab:'UMD 3 sas'},
-  umd5:{g:'Amiante',n:'UMD 5 sas',p:'UMD 5 sas',k:'veh',c:'#455a64',w:UMD_DIM[5][0],h:UMD_DIM[5][1],umd:5,lab:'UMD 5 sas'},
-  dechets:{g:'Amiante',n:'Stockage déchets amiantés',p:'Déchets',k:'pt',c:'#6d4c41',code:'DÉC'},
-  panneau:{g:'Amiante',n:'Panneau « Danger amiante »',p:'Panneau',k:'pt',c:'#1b1b1b',logo:1}
+  ancrage_ex:{g:'Existant',n:'Ancrage existant',p:'Ancrage',k:'pt',c:'#2962FF',small:1},
+  ldv_ex:{g:'Existant',n:'Ligne de vie existante',p:'Ligne de vie',k:'line',c:'#2979FF',sw:.5,dash:[1.6,.8],short:'Ligne de vie existante'},
+  gc_ex:{g:'Existant',n:'Garde-corps existant',p:'Garde-corps',k:'line',c:'#3D5AFE',sw:.7,short:'Garde-corps existant'},
+  acrotere:{g:'Existant',n:'Acrotère ≥ 1,10 m (protection collective)',p:'Acrotère',k:'line',c:'#448AFF',sw:1.3,short:'Acrotère ≥ 1,10 m'},   // à 1,10 m ou plus, l'acrotère vaut protection collective : rien à chiffrer
+  ancrage:{g:'À créer',n:'Ancrage à créer',p:'Ancrage',k:'pt',c:'#00C853',small:1},
+  ldv:{g:'À créer',n:'Ligne de vie à créer',p:'Ligne de vie',k:'line',c:'#00E676',sw:.5,dash:[1.6,.8],short:'Ligne de vie à créer'},
+  gc:{g:'À créer',n:'Garde-corps à créer',p:'Garde-corps',k:'line',c:'#64DD17',sw:.7,short:'Garde-corps à créer'},
+  secu:{g:'À créer',n:'Sécuriplac / plaque de répartition',p:'Sécuriplac',k:'line',c:'#EEFF41',edge:'#00C853',sw:.6,short:'Sécuriplac',plate:1},
+  filet_sf:{g:'À créer',n:'Filet en sous-face (zone)',p:'Filet sous-face',k:'line',c:'#76FF03',sw:.4,area:1,net:1,short:'Filet sous-face'},   // zone tracée point par point : surface calculée pour le devis
+  heras:{g:'Amiante',n:'Barrière Heras (zone amiante)',p:'Heras',k:'line',c:'#FF4081',sw:.9,dash:[.35,.55],short:'Heras',heras:1},
+  zone_sale:{g:'Amiante',n:'Zone sale',p:'Zone sale',k:'line',c:'#FF1744',sw:.45,area:1,short:'Zone sale'},
+  zone_propre:{g:'Amiante',n:'Zone propre',p:'Zone propre',k:'line',c:'#00B0FF',sw:.45,area:1,short:'Zone propre'},
+  umd3:{g:'Amiante',n:'UMD 3 sas',p:'UMD 3 sas',k:'veh',c:'#D500F9',w:UMD_DIM[3][0],h:UMD_DIM[3][1],umd:3,lab:'UMD 3 sas'},
+  umd5:{g:'Amiante',n:'UMD 5 sas',p:'UMD 5 sas',k:'veh',c:'#D500F9',w:UMD_DIM[5][0],h:UMD_DIM[5][1],umd:5,lab:'UMD 5 sas'},
+  dechets:{g:'Amiante',n:'Stockage déchets amiantés',p:'Déchets',k:'pt',c:'#C51162',code:'DÉC'},
+  panneau:{g:'Amiante',n:'Panneau « Danger amiante »',p:'Panneau',k:'pt',c:'#F50057',logo:1}
 };
+const ZONE_COUL=[['#FF1744','rouge'],['#FF6D00','orange'],['#FFD600','jaune'],['#00E676','vert'],['#00E5FF','cyan'],['#2979FF','bleu'],['#D500F9','violet'],['#FF4081','rose']];   // couleurs du bord d'une zone de travail
 /* Ce qui est posé sur le plan pré-coche la réponse correspondante dans l'analyse. */
 const PLAN2AN={filet_sf:['epc','filet_sousface'],echelle:['acces','echelle'],echaf:['acces','echaf_pied'],crino:['acces','crinoline'],escalier:['acces','escalier'],nacelle:['epc','nacelle'],gc:['epc','gc_temp'],gc_ex:['epc','gc_permanent'],acrotere:[['epc','acrotere'],['chemin','terrasse_protegee']]};
 
@@ -1662,7 +1679,7 @@ function fitPlan(){
   if(window.innerWidth<700) return;
   const side=window.innerWidth>=1000, st=$('.steps').offsetHeight;   // grand écran : outils en colonne à gauche, le plan prend la hauteur de la fenêtre
   document.documentElement.style.setProperty('--stepsH',st+'px');
-  const leg=Math.min(110,Math.max(40,$('#legend').offsetHeight||64));   // place gardée pour la légende (un tableau long reste dessous)
+  const leg=0;   // la légende (liste ou tableau) est sous l'image : on la trouve en descendant, l'image garde toute la hauteur
   const used=st+(side?0:$('#palette').offsetHeight+$('#planCtl').offsetHeight+12*2)+$('#bar').offsetHeight+leg+12*2+(side?12:16);
   const maxH=Math.max(side?320:240,window.innerHeight-used), w=Math.min(svg.parentElement.clientWidth,maxH*F.w/F.h);
   svg.style.width=Math.round(w)+'px';
@@ -1670,9 +1687,9 @@ function fitPlan(){
 function renderPalette(){
   const showAm=!!S.showAm, groups={}; Object.entries(TOOLS).forEach(([k,t])=>(groups[t.g]=groups[t.g]||[]).push([k,t]));
   const am=groups['Amiante'].concat([['secu',TOOLS.secu]]); delete groups['Amiante'];   // Sécuriplac aussi dans l'amiante : toit fragile possible
-  const btn=([k,t])=>`<button type="button" class="tool${tool===k?' on':''}" data-tool="${k}" title="${t.n}" aria-pressed="${tool===k}">${t.logo?amLogo(20):t.warn?warnIcon(17):`<i class=""${t.cone?'c':t.plate?'b':t.area?'b':t.k==='line'?'l':t.k==='veh'?'b':''}" style="background:${t.c}${t.edge?';outline:1.5px solid '+t.edge:''}${t.area?';opacity:.55':''}"></i>`}${t.p||t.n}</button>`;
+  const btn=([k,t])=>`<button type="button" class="tool${tool===k?' on':''}" data-tool="${k}" title="${t.n}" aria-pressed="${tool===k}">${t.logo?amLogo(20):t.warn?warnIcon(17):t.rect?`<i class="b" style="background:${t.c}22;border:2px solid ${t.c}"></i>`:`<i class="${t.cone?'c':t.plate?'b':t.area?'b':t.k==='line'?'l':t.k==='veh'?'b':''}" style="background:${t.c}${t.edge?';outline:1.5px solid '+t.edge:''}${t.area?';opacity:.55':''}"></i>`}<span class="tl">${t.p||t.n}</span></button>`;
   /* Amiante : une catégorie à part, sous la sécurisation à créer ; ses outils s'ouvrent dessous quand on appuie dessus */
-  const amCat=`<div class="pgroup full amcat"><button type="button" class="amhead${showAm?' on':''}" data-amiante aria-expanded="${showAm}" aria-controls="amTools"><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${amLogo(22)}Amiante</button>${showAm?'':'<span class="amhint">Heras, zones sale et propre, UMD, déchets, panneau</span>'}</div>
+  const amCat=`<div class="pgroup full amcat"><button type="button" class="amhead${showAm?' on':''}" data-amiante aria-expanded="${showAm}" aria-controls="amTools"><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${amLogo(22)}<span class="tl">Amiante</span></button>${showAm?'':'<span class="amhint">Heras, zones sale et propre, UMD, déchets, panneau</span>'}</div>
     ${showAm?`<div class="pgroup full amrow" id="amTools">${am.map(btn).join('')}</div>`:''}`;
   $('#palette').innerHTML=Object.entries(groups).map(([g,ts])=>`<div class="pgroup${['Existant','À créer'].includes(g)?' full':''}"><span>${g==='Existant'?'Sécurisation existante':g==='À créer'?'Sécurisation à créer':g}</span>${ts.map(btn).join('')}</div>`+(g==='À créer'?amCat:'')).join('');
 }
@@ -1686,8 +1703,12 @@ function renderPlanAll(){
   const zz=Math.round((F.z||1)*100); $('#zoomRange').value=zz; $('#zoomVal').textContent=zz+' %';
   const k=Math.round((S.symK||.75)*100); $('#symRange').value=k; $('#symVal').textContent=k+' %';
   $$('#legSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.lt==='1')===!!S.legTable));
-  majEchelle(); renderPalette(); renderBar(); fitPlan(); drawBase(); renderObjs();
+  majEchelle(); renderPalette(); appliqueRail(); renderBar(); fitPlan(); drawBase(); renderObjs();
 }
+function appliqueRail(){const r=!!S.rail, b=$('#railBtn'); $('#planWrap').classList.toggle('rail',r);
+  b.textContent=r?'▶ Outils':'◀ Réduire'; b.title=r?'Afficher les outils avec leurs noms et les réglages du plan':'Réduire la colonne d’outils à des pastilles pour agrandir le plan';
+  b.setAttribute('aria-pressed',r);}
+$('#railBtn').addEventListener('click',()=>{S.rail=!S.rail; appliqueRail(); fitPlan(); renderObjs(); save();});
 /* Échelle d'une photo importée : on trace un trait sur une longueur connue et on donne sa longueur réelle */
 let calib=null;
 function majEchelle(){const F=S.frozen, imp=!!(F&&F.imported); $('#echRow').hidden=!imp; if(!imp) return;
@@ -1735,15 +1756,15 @@ function tagBadge(x,y,s,u){const fs=u*1.25, w=u*(1.1+.85*String(s).length);
   return `<g pointer-events="none"><rect x="${x-w/2}" y="${y-fs*.85}" width="${w}" height="${fs*1.7}" rx="${u*.45}" fill="#fff" stroke="#1b1b1b" stroke-width="${u*.18}"/><text x="${x}" y="${y}" font-family="Arial,Helvetica,sans-serif" font-size="${fs}" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">${esc(s)}</text></g>`;}
 function drawObj(o,u,sel,num){
   if(TOOLS[o.t].k!=='veh'&&o.s) u*=o.s;   // taille réglée sur cet élément
-  const T=TOOLS[o.t], F=S.frozen, m=mppEff()||(60/F.w/(F.z||1));     // sans échelle connue : l'image est supposée faire 60 m de large
+  const T=TOOLS[o.t].rect&&o.c?Object.assign({},TOOLS[o.t],{c:o.c}):TOOLS[o.t], F=S.frozen, m=mppEff()||(60/F.w/(F.z||1));     // sans échelle connue : l'image est supposée faire 60 m de large
   let h=`<g class="obj" data-id="${o.id}">`;
   if(T.k==='veh'){
     // à l'échelle réelle ; plancher de 2,5 % de l'image seulement sur les vues très larges
     const kMin=Math.max(1,2.5*(F.w/100)/(T.w/m)), w=T.w/m*kMin, hh=T.h/m*kMin, ls=hh*.9, lx=-w*.11;
-    if(T.reach) h+=`<circle cx="${o.x}" cy="${o.y}" r="${T.reach/m}" fill="rgba(211,84,0,.10)" stroke="${T.c}" stroke-width="${u*.25}" stroke-dasharray="${u*.9} ${u*.6}" pointer-events="none"/>`;
+    if(T.reach) h+=`<circle cx="${o.x}" cy="${o.y}" r="${T.reach/m}" fill="rgba(255,109,0,.12)" stroke="${T.c}" stroke-width="${u*.25}" stroke-dasharray="${u*.9} ${u*.6}" pointer-events="none"/>`;
     if(T.umd){const cw=w/T.umd;   // UMD : un compartiment par sas, côté sale en orange, côté propre en bleu
-      h+=`<g transform="translate(${o.x},${o.y}) rotate(${o.r||0})"><rect x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}" fill="#fff" stroke="${sel?'#ffe600':'#263238'}" stroke-width="${u*(sel?.5:.28)}"/>`;
-      for(let i=0;i<T.umd;i++) h+=`<rect x="${-w/2+i*cw}" y="${-hh/2}" width="${cw}" height="${hh}" fill="${i===0?'#ffab91':i===T.umd-1?'#90caf9':'#eceff1'}" stroke="#263238" stroke-width="${u*.14}"/>`;
+      h+=`<g transform="translate(${o.x},${o.y}) rotate(${o.r||0})"><rect x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}" fill="#fff" stroke="${sel?'#ffe600':T.c}" stroke-width="${u*(sel?.5:.28)}"/>`;
+      for(let i=0;i<T.umd;i++) h+=`<rect x="${-w/2+i*cw}" y="${-hh/2}" width="${cw}" height="${hh}" fill="${i===0?'#FF8A80':i===T.umd-1?'#80D8FF':'#F3E5F5'}" stroke="${T.c}" stroke-width="${u*.14}"/>`;
       h+=`</g>`;}
     else h+=`<g transform="translate(${o.x},${o.y}) rotate(${o.r||0})"><rect x="${-w/2}" y="${-hh/2}" width="${w}" height="${hh}" rx="${hh*.12}" fill="#fff" stroke="${sel?'#ffe600':T.c}" stroke-width="${u*(sel?.5:.28)}"/>
       <rect x="${w/2-w*.22}" y="${-hh/2}" width="${w*.22}" height="${hh}" rx="${hh*.12}" fill="${T.c}"/>
@@ -1784,13 +1805,16 @@ function drawObj(o,u,sel,num){
     h+=`<rect x="${o.x-u*8}" y="${o.y-u*1.6}" width="${u*16}" height="${u*3.2}" fill="${sel?'rgba(255,230,0,.35)':'transparent'}"/>`+(REFS?tagBadge(o.x,o.y,REFS[o.id]||'?',u):txt(o.x,o.y,o.label||'Texte',u*1.6));
   }else{
     const pts=o.pts.map(p=>p.join(',')).join(' '), tag=o.closed?'polygon':'polyline', com=`points="${pts}" fill="none" stroke-linejoin="round" stroke-linecap="round"`;
-    if(T.area&&o.closed) h+=`<polygon points="${pts}" fill="${T.c}" fill-opacity=".22" pointer-events="none"/>`;   // zone amiante : surface teintée
+    if(T.area&&o.closed) h+=`<polygon points="${pts}" fill="${T.c}" fill-opacity="${T.rect?'.13':'.22'}" pointer-events="none"/>`;   // zone amiante : surface teintée
+    if(T.rect&&o.closed&&!tool) h+=`<polygon points="${pts}" fill="transparent" pointer-events="fill" style="cursor:move"/>`;   // zone de travail : on la saisit par l'intérieur (sauf outil en main)
     if(T.net&&o.closed){const pid='net_'+(o.id||'tmp'), m=u*1.4;   // filet : maillage dessiné dans la zone
       h+=`<defs><pattern id="${pid}" patternUnits="userSpaceOnUse" width="${m}" height="${m}" patternTransform="rotate(45)"><path d="M0 0H${m}M0 0V${m}" stroke="${T.c}" stroke-width="${u*.14}" stroke-opacity=".85" fill="none"/></pattern></defs><polygon points="${pts}" fill="url(#${pid})" pointer-events="none"/>`;}
     if(sel) h+=`<${tag} ${com} stroke="#ffe600" stroke-width="${u*(T.sw+1.1)}"/>`;
     h+=`<${tag} ${com} stroke="${T.edge||'#fff'}" stroke-width="${u*(T.sw+.45)}"/><${tag} ${com} stroke="${T.c}" stroke-width="${u*T.sw}" ${T.dash?`stroke-dasharray="${T.dash.map(d=>d*u).join(' ')}"`:''} style="stroke-linecap:${T.dash?'butt':'round'}"/>`;
     h+=`<${tag} ${com} stroke="transparent" stroke-width="${u*3.5}" pointer-events="stroke"/>`;
     o.pts.forEach(p=>h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${u*.45}" fill="${T.c}" stroke="${T.edge||'#fff'}" stroke-width="${u*.15}" pointer-events="none"/>`);
+    if(sel&&o.id&&T.rect) o.pts.forEach((p,i)=>{const q=o.pts[(i+1)%4], mx=(p[0]+q[0])/2, my=(p[1]+q[1])/2;   // milieu de chaque côté : on règle la largeur ou la longueur
+      h+=`<circle data-h="e${i}" cx="${mx}" cy="${my}" r="${u*2}" fill="transparent" style="cursor:pointer"/><rect data-h="e${i}" x="${mx-u*.75}" y="${my-u*.75}" width="${u*1.5}" height="${u*1.5}" rx="${u*.3}" fill="#fff" stroke="${T.c}" stroke-width="${u*.35}" style="cursor:pointer"/>`;});
     if(sel&&o.id) o.pts.forEach((p,i)=>h+=`<circle data-h="v${i}" cx="${p[0]}" cy="${p[1]}" r="${u*2}" fill="transparent" style="cursor:move"/><circle data-h="v${i}" cx="${p[0]}" cy="${p[1]}" r="${u*.9}" fill="#fff" stroke="${T.c}" stroke-width="${u*.35}" style="cursor:move"/>`);
     if(o.pts.length>1){const a=o.pts[0], b=o.pts[1], L=lenOf(o), k=mppEff();
       const c=T.area&&o.closed?centre(o.pts):[(a[0]+b[0])/2,(a[1]+b[1])/2-u*1.5];
@@ -1813,7 +1837,8 @@ function legItem(t,M){const T=TOOLS[t], e=M[t];
   if(t==='secu') return secuTxt(M); if(T.heras) return herasTxt(M,t);
   if(T.area) return T.n+' : '+(isNaN(e.area)||e.area==null?e.n+' zone(s)':fmtN(e.area)+' m²');
   return T.n+' : '+(T.k==='line'?(isNaN(e.len)?e.n+' tracé(s)':Math.round(e.len)+' m'):e.n);}
-function swatch(t){const T=TOOLS[t], c=T.c;
+function swatch(t,cc){const T=TOOLS[t], c=cc||T.c;
+  if(T.rect) return `<svg width="30" height="18" viewBox="0 0 30 18"><rect x="2" y="2" width="26" height="14" rx="1.5" fill="${c}" fill-opacity=".14" stroke="${c}" stroke-width="2.4"/></svg>`;
   if(T.logo) return amLogo(22);
   if(T.warn) return warnIcon(18);
   if(T.num) return `<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="${c}" stroke="#fff" stroke-width="1.5"/></svg>`;
@@ -1821,9 +1846,9 @@ function swatch(t){const T=TOOLS[t], c=T.c;
   if(T.area) return `<svg width="30" height="18" viewBox="0 0 30 18"><rect x="2" y="2" width="26" height="14" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2"/></svg>`;
   if(T.k==='line') return `<svg width="34" height="14" viewBox="0 0 34 14"><line x1="3" y1="7" x2="31" y2="7" stroke="${T.edge||'#fff'}" stroke-width="${T.plate?9:7}" stroke-linecap="round"/><line x1="3" y1="7" x2="31" y2="7" stroke="${c}" stroke-width="${T.plate?6:4}" ${T.dash?`stroke-dasharray="${T.heras?'2 3':'6 3'}"`:''}/></svg>`;
   if(T.cone) return `<svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 3L19 19H3Z" fill="${c}" stroke="#fff" stroke-width="1.2"/></svg>`;
-  if(T.umd) return `<svg width="34" height="16" viewBox="0 0 34 16">${Array.from({length:T.umd},(x,i)=>`<rect x="${1+i*32/T.umd}" y="2" width="${32/T.umd}" height="12" fill="${i===0?'#ffab91':i===T.umd-1?'#90caf9':'#eceff1'}" stroke="#263238" stroke-width="1"/>`).join('')}</svg>`;
+  if(T.umd) return `<svg width="34" height="16" viewBox="0 0 34 16">${Array.from({length:T.umd},(x,i)=>`<rect x="${1+i*32/T.umd}" y="2" width="${32/T.umd}" height="12" fill="${i===0?'#FF8A80':i===T.umd-1?'#80D8FF':'#F3E5F5'}" stroke="${c}" stroke-width="1"/>`).join('')}</svg>`;
   if(T.k==='veh') return `<svg width="34" height="16" viewBox="0 0 34 16"><rect x="1" y="2" width="32" height="12" rx="2" fill="#fff" stroke="${c}" stroke-width="1.5"/><rect x="25" y="2" width="8" height="12" rx="2" fill="${c}"/></svg>`;
-  if(T.k==='txt') return `<svg width="22" height="22" viewBox="0 0 22 22"><text x="11" y="16" text-anchor="middle" font-family="Arial" font-weight="700" font-size="15" fill="#1b1b1b">T</text></svg>`;
+  if(T.k==='txt') return `<svg width="22" height="22" viewBox="0 0 22 22"><text x="11" y="16" text-anchor="middle" font-family="Arial" font-weight="700" font-size="15" fill="${c}">T</text></svg>`;
   return `<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="${c}" stroke="#fff" stroke-width="1.5"/>${T.small?'<path d="M7 7L15 15M15 7L7 15" stroke="#fff" stroke-width="1.6"/>':`<text x="11" y="11.5" text-anchor="middle" dominant-baseline="central" font-family="Arial" font-weight="700" font-size="${T.code&&T.code.length>2?6:8}" fill="${T.fg||'#fff'}">${T.code||''}</text>`}</svg>`;}
 function mesureOf(o){const T=TOOLS[o.t], k=mppEff();
   if(T.num){const L=posteLen(o); return L!==null?L+' m':'';}
@@ -1832,15 +1857,16 @@ function mesureOf(o){const T=TOOLS[o.t], k=mppEff();
   if(T.umd) return String(T.w).replace('.',',')+' × '+String(T.h).replace('.',',')+' m';
   if(T.reach) return 'portée ≈ '+T.reach+' m';
   return '';}
+const coulLeg=t=>{if(!TOOLS[t].rect) return TOOLS[t].c; const l=[...new Set(S.objs.filter(o=>o.t===t).map(o=>o.c||TOOLS[t].c))]; return l.length===1?l[0]:TOOLS[t].c;};   // zones d'une seule couleur : la légende la reprend
 function legendBlock(){const M=measures();
   if(!S.legTable){const k=Object.keys(TOOLS).filter(t=>M[t]);
-    return `<ul class="legend">${k.length?k.map(t=>`<li>${TOOLS[t].logo?amLogo(16,'lgi'):TOOLS[t].warn?warnIcon(14,'lgi'):`<i style=""background:${TOOLS[t].c}${TOOLS[t].edge?';outline:1.5px solid '+TOOLS[t].edge:''}"></i>`}${legItem(t,M)}</li>`).join(''):'<li>Le plan est vide.</li>'}</ul>`;}
+    return `<ul class="legend">${k.length?k.map(t=>`<li>${TOOLS[t].logo?amLogo(16,'lgi'):TOOLS[t].warn?warnIcon(14,'lgi'):`<i style="background:${coulLeg(t)}${TOOLS[t].edge?';outline:1.5px solid '+TOOLS[t].edge:''}"></i>`}${legItem(t,M)}</li>`).join(''):'<li>Le plan est vide.</li>'}</ul>`;}
   const refs=refMap(), rows=[], grp={}; let pn=0;
   S.roofs.forEach(r=>{const sp=surfPente(r); rows.push(`<tr><td><b class="tagref">${esc(r.name)}</b></td><td><svg width="30" height="18" viewBox="0 0 30 18"><rect x="2" y="2" width="26" height="14" fill="#9e9e9e" fill-opacity=".25" stroke="#555" stroke-width="1.5" stroke-dasharray="4 2"/></svg></td><td>Toit${isFragile(r)?' fragile':''} · ${esc(matLabel(r))}</td><td class="num">${r.area?fmtN(r.area)+' m² à plat':'—'}${sp!==null?`<br><b>${fmtN(sp)} m² en pente (${r.pente}°)</b>`:''}</td><td></td></tr>`);});
   S.objs.forEach(o=>{const T=TOOLS[o.t]; if(!T) return;
     if(T.num){pn++; rows.push(`<tr><td><i class="pnum">${pn}</i></td><td>${swatch(o.t)}</td><td>${T.n}</td><td class="num">${mesureOf(o)}</td><td>${esc(o.label||'')}</td></tr>`); return;}
     if(refs[o.id]){const nomR=T.warn&&o.label;   // risque nommé : son nom dans la colonne « Élément »
-      rows.push(`<tr><td><b class="tagref">${refs[o.id]}</b></td><td>${swatch(o.t)}</td><td>${nomR?'Risque : <b>'+esc(o.label)+'</b>':T.n}</td><td class="num">${mesureOf(o)}</td><td>${nomR?'':esc(o.label||'')}</td></tr>`); return;}
+      rows.push(`<tr><td><b class="tagref">${refs[o.id]}</b></td><td>${swatch(o.t,o.c)}</td><td>${nomR?'Risque : <b>'+esc(o.label)+'</b>':T.n}</td><td class="num">${mesureOf(o)}</td><td>${nomR?'':esc(o.label||'')}</td></tr>`); return;}
     (grp[o.t]=grp[o.t]||[]).push(o);});
   Object.entries(grp).forEach(([t,l])=>rows.push(`<tr><td>—</td><td>${swatch(t)}</td><td>${TOOLS[t].n}</td><td class="num">× ${l.length}</td><td></td></tr>`));
   const tot=[]; if(M.secu) tot.push(secuTxt(M)); if(M.heras_ch) tot.push(herasTxt(M,'heras_ch')); if(M.heras) tot.push(herasTxt(M));
@@ -1854,17 +1880,19 @@ function renderBar(){
     :`<b>Échelle</b><label for="echM">Longueur réelle de ce trait</label><input type="text" id="echM" inputmode="decimal" autocomplete="off" placeholder="ex : 12" style="width:90px;flex:0 0 90px;min-width:0"> m<button type="button" class="btn sm pri" data-a="echOk">Valider</button><button type="button" class="btn sm" data-a="echRedo">Recommencer</button><button type="button" class="btn sm" data-a="echCancel">Annuler</button><span class="msg" id="echErr" style="color:var(--rouge-fonce)"></span>`;
     if(calib.pts.length===2) setTimeout(()=>{const i=$('#echM'); if(i) i.focus();},30); return;}
   if(line){bar.innerHTML=`<b>${TOOLS[line.t].n}</b><span>Touchez l’image pour poser chaque point, ou tirez le trait.</span><button type="button" class="btn sm pri" data-a="end">Terminer le tracé</button><button type="button" class="btn sm" data-a="cancel">Annuler</button>`; return;}
-  if(o){const T=TOOLS[o.t], L=o.pts?lenOf(o):posteLen(o);
-    bar.innerHTML=`<b>${T.n}${L!==null?' · '+L+' m':''}</b><input type="text" id="objLabel" aria-label="Texte affiché sur le plan" placeholder="${o.t==='poste'?'Tâche à ce poste (ex : nettoyage canalisation)':T.warn?'Nom du risque (ex : électrique, pression)':'Texte à écrire sur le plan'}" value="${esc(o.label||'')}"${T.warn?' list="risqueNoms"':''}>${T.warn?`<datalist id="risqueNoms">${RISQUES_NOMS.map(n=>`<option value="${n}">`).join('')}</datalist>`:''}${o.t==='poste'?'<span class="pre">Bulle : glissez-la pour la déplacer, tirez sa poignée blanche pour l’élargir ou la rétrécir.</span>':''}${o.pts?`<span class="pre">${isLdv(o.t)?'Points blancs : glissez-les sur un ancrage pour les accrocher.':'Points blancs : glissez-les pour modifier le tracé.'}</span>`:''}
+  if(o){const T=TOOLS[o.t], L=T.area?null:o.pts?lenOf(o):posteLen(o), A=T.area?mesureOf(o):'';
+    bar.innerHTML=`<b>${T.n}${L!==null?' · '+L+' m':''}${A?' · '+A:''}</b>${T.rect?`<span class="zcoul" role="group" aria-label="Couleur du bord"><span>Bord</span>${ZONE_COUL.map(([c,n])=>`<button type="button" class="zc${(o.c||T.c)===c?' on':''}" data-zc="${c}" style="background:${c}" title="${n}" aria-label="Bord ${n}" aria-pressed="${(o.c||T.c)===c}"></button>`).join('')}</span>`:''}<input type="text" id="objLabel" aria-label="Texte affiché sur le plan" placeholder="${o.t==='poste'?'Tâche à ce poste (ex : nettoyage canalisation)':T.rect?'Nom de la zone (ex : dépose des plaques)':T.warn?'Nom du risque (ex : électrique, pression)':'Texte à écrire sur le plan'}" value="${esc(o.label||'')}"${T.warn?' list="risqueNoms"':''}>${T.warn?`<datalist id="risqueNoms">${RISQUES_NOMS.map(n=>`<option value="${n}">`).join('')}</datalist>`:''}${o.t==='poste'?'<span class="pre">Bulle : glissez-la pour la déplacer, tirez sa poignée blanche pour l’élargir ou la rétrécir.</span>':''}${o.pts?`<span class="pre">${T.rect?'Coins : largeur et longueur · carrés : un seul côté · intérieur : déplacer.':isLdv(o.t)?'Points blancs : glissez-les sur un ancrage pour les accrocher.':'Points blancs : glissez-les pour modifier le tracé.'}</span>`:''}
       ${T.k==='veh'||o.pts||o.x2!=null?'<button type="button" class="btn sm" data-a="rl" aria-label="Tourner à gauche">⟲</button><button type="button" class="btn sm" data-a="rr" aria-label="Tourner à droite">⟳</button>':''}
       ${T.k!=='veh'?`<span class="szl"><label for="objSize">Taille</label><input type="range" id="objSize" min="40" max="250" step="10" value="${Math.round((o.s||1)*100)}"><output id="objSizeVal">${Math.round((o.s||1)*100)} %</output></span>`:''}
       <button type="button" class="btn sm" data-a="dup" title="Dupliquer (Ctrl+D). Ctrl+C puis Ctrl+V colle sous la souris.">Dupliquer</button>
       <button type="button" class="btn sm" data-a="del">Supprimer</button>`; return;}
-  bar.innerHTML=tool?`<b>${TOOLS[tool].n}</b><span>${TOOLS[tool].k==='line'?(TOOLS[tool].area?'Touchez chaque angle de la zone, puis « Terminer le tracé » : la zone se ferme toute seule.':isLdv(tool)?'Touchez chaque ancrage (le trait s’y accroche) ou tirez le trait, puis « Terminer le tracé ».':'Touchez l’image point par point ou tirez le trait, puis « Terminer le tracé ».'):TOOLS[tool].cone?'Touchez l’image à chaque emplacement de cône.':tool==='poste'?'Touchez pour poser un poste. Restez appuyé et glissez pour marquer une zone (gouttière, faîtage).':TOOLS[tool].warn?'Touchez l’image à l’endroit du risque, puis donnez-lui un nom (électrique, pression…).':'Touchez l’image pour le poser.'}</span>`
+  bar.innerHTML=tool?`<b>${TOOLS[tool].n}</b><span>${TOOLS[tool].rect?'Tirez un rectangle sur le plan (ou touchez pour un rectangle standard). Ajustez ensuite ses côtés, puis choisissez la couleur du bord.':TOOLS[tool].k==='line'?(TOOLS[tool].area?'Touchez chaque angle de la zone, puis « Terminer le tracé » : la zone se ferme toute seule.':isLdv(tool)?'Touchez chaque ancrage (le trait s’y accroche) ou tirez le trait, puis « Terminer le tracé ».':'Touchez l’image point par point ou tirez le trait, puis « Terminer le tracé ».'):TOOLS[tool].cone?'Touchez l’image à chaque emplacement de cône.':tool==='poste'?'Touchez pour poser un poste. Restez appuyé et glissez pour marquer une zone (gouttière, faîtage).':TOOLS[tool].warn?'Touchez l’image à l’endroit du risque, puis donnez-lui un nom (électrique, pression…).':'Touchez l’image pour le poser.'}</span>`
     :`<span>Choisissez un élément ${window.innerWidth>=1000?'à gauche':'ci-dessus'} puis touchez le plan. Glissez le fond pour recadrer.${S.frozen&&S.frozen.imported&&!S.frozen.mpp?' <b>Échelle de la photo inconnue :</b> « Tracer un repère » pour mesurer les longueurs.':''}</span>${S.objs.length?'<button type="button" class="btn sm" data-a="undo" style="margin-left:auto">Annuler le dernier</button>':''}`;
 }
 $('#bar').addEventListener('keydown',e=>{if(e.target.id==='echM'&&e.key==='Enter'){e.preventDefault(); calibOk();}});
-$('#bar').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a; if(!a) return; const o=S.objs.find(x=>x.id===selId);
+$('#bar').addEventListener('click',e=>{const zc=e.target.closest('[data-zc]');
+  if(zc){const z=S.objs.find(x=>x.id===selId); if(z){z.c=zc.dataset.zc; S.zoneC=z.c; renderObjs(); renderBar(); save();} return;}   // couleur du bord, reprise pour la zone suivante
+  const a=e.target.closest('[data-a]')?.dataset.a; if(!a) return; const o=S.objs.find(x=>x.id===selId);
   if(a==='echOk'){calibOk(); return;} if(a==='echRedo'){calib={pts:[]}; renderObjs(); renderBar(); return;} if(a==='echCancel'){calib=null; renderObjs(); renderBar(); return;}
   if(a==='end') finishLine(); else if(a==='cancel'){line=null;}
   else if(a==='del'){S.objs=S.objs.filter(x=>x.id!==selId); selId=null;}
@@ -1895,9 +1923,11 @@ svg.addEventListener('pointerdown',e=>{
   if(calib){if(calib.pts.length<2){calib.pts.push(svgPt(e)); renderObjs(); if(calib.pts.length===2) renderBar();} return;}   // repère d'échelle : deux points
   const p=svgPt(e), u=unit(), g=(tool&&e.target.dataset.h==='lbox')?null:e.target.closest('[data-id]');   // avec un outil en main, une bulle n'empêche pas de poser
   if(line){const f=line.pts[0]; if(line.pts.length>=3&&Math.hypot(p[0]-f[0],p[1]-f[1])<u*2.2){line.closed=true; finishLine();} else {linePush(p); drag={lineDraw:true,p}; try{svg.setPointerCapture(e.pointerId);}catch(err){} renderObjs();} return;}
-  if(tool&&TOOLS[tool].k==='line'){line={id:'',t:tool,pts:[],anc:[],label:''}; linePush(p); selId=null; drag={lineDraw:true,p}; try{svg.setPointerCapture(e.pointerId);}catch(err){} renderObjs(); renderBar(); return;}
+  if(tool&&TOOLS[tool].rect&&!(e.target.dataset.h&&g)){const o={id:uid(),t:tool,pts:[p,p,p,p].map(q=>q.slice()),closed:true,label:'',c:S.zoneC||TOOLS[tool].c};   // zone de travail : on tire un rectangle
+    S.objs.push(o); selId=o.id; drag={rectNew:true,o,p0:p,p}; try{svg.setPointerCapture(e.pointerId);}catch(err){} renderObjs(); renderBar(); return;}
+  if(tool&&TOOLS[tool].k==='line'&&!TOOLS[tool].rect){line={id:'',t:tool,pts:[],anc:[],label:''}; linePush(p); selId=null; drag={lineDraw:true,p}; try{svg.setPointerCapture(e.pointerId);}catch(err){} renderObjs(); renderBar(); return;}
   if(g&&g.dataset.id){const o=S.objs.find(x=>x.id===g.dataset.id); if(o){const hd=e.target.dataset.h||''; selId=o.id;
-    drag={o,p,ox:o.x,oy:o.y,ox2:o.x2,oy2:o.y2,pts:o.pts&&o.pts.map(q=>q.slice()),stretch:hd==='end',vtx:hd[0]==='v'?+hd.slice(1):null,lbox:hd==='lbox',lw:hd==='lw',olx:o.lx||0,oly:o.ly||0,left:hd==='lw'?labelGeom(o).x0:0}; try{svg.setPointerCapture(e.pointerId);}catch(err){} renderObjs(); renderBar(); return;}}
+    drag={o,p,ox:o.x,oy:o.y,ox2:o.x2,oy2:o.y2,pts:o.pts&&o.pts.map(q=>q.slice()),stretch:hd==='end',vtx:hd[0]==='v'?+hd.slice(1):null,edge:hd[0]==='e'?+hd.slice(1):null,lbox:hd==='lbox',lw:hd==='lw',olx:o.lx||0,oly:o.ly||0,left:hd==='lw'?labelGeom(o).x0:0}; try{svg.setPointerCapture(e.pointerId);}catch(err){} renderObjs(); renderBar(); return;}}
   if(tool){const T=TOOLS[tool];
     const o={id:uid(),t:tool,x:p[0],y:p[1],r:0,label:''}; S.objs.push(o); selId=o.id;
     drag={o,p,ox:o.x,oy:o.y,stretch:tool==='poste',focus:!!T.ask}; try{svg.setPointerCapture(e.pointerId);}catch(err){}
@@ -1908,6 +1938,8 @@ svg.addEventListener('pointermove',e=>{if(!drag) return; const p=svgPt(e), dx=p[
   if(drag.pan){const F=S.frozen, ix=dx-drag.last[0], iy=dy-drag.last[1], pan=F.pan||[0,0], c=[pan[0]+ix,pan[1]+iy];   // on fait glisser le fond
     const ok=[c,[c[0],pan[1]],[pan[0],c[1]]].find(q=>panOK(q,F.z||1,F.rot||0)); drag.last=[dx,dy];   // en butée sur un côté, on continue de glisser sur l'autre
     if(ok){const mx=ok[0]-pan[0], my=ok[1]-pan[1]; F.pan=ok; moveAll(q=>[q[0]+mx,q[1]+my]); drawBase(); renderObjs();} return;}
+  if(drag.rectNew){const a=drag.p0; o.pts=[[a[0],a[1]],[p[0],a[1]],[p[0],p[1]],[a[0],p[1]]]; renderObjs(); return;}
+  if(TOOLS[o&&o.t]&&TOOLS[o.t].rect&&(drag.vtx!=null||drag.edge!=null)){o.pts=rectResize(drag.pts,drag.vtx,drag.edge,p); renderObjs(); return;}
   if(drag.lineDraw){if(!line) return; const far=Math.hypot(dx,dy)>unit()*1.8; if(drag.added) linePop(); drag.added=far; if(far) linePush(p); renderObjs(); return;}
   if(drag.vtx!=null){const a=isLdv(o.t)?snapAnc(p):null; o.pts[drag.vtx]=a?[a.x,a.y]:p;   // on déplace un point du tracé, accroché à l'ancrage le plus proche
     if(isLdv(o.t)){if(!o.anc) o.anc=o.pts.map(()=>null); o.anc[drag.vtx]=a?a.id:null;} renderObjs(); return;}   // on tire le trait : le point suivant suit le doigt
@@ -1915,7 +1947,21 @@ svg.addEventListener('pointermove',e=>{if(!drag) return; const p=svgPt(e), dx=p[
   if(drag.lw){const W=Math.max(unit()*(o.s||1)*11,p[0]-drag.left); o.lw=W; o.lx=drag.left+W/2-o.x; renderObjs(); return;}   // bord gauche fixe
   if(drag.stretch){if(Math.hypot(p[0]-o.x,p[1]-o.y)>unit()*1.8){o.x2=p[0]; o.y2=p[1];} else {delete o.x2; delete o.y2;} renderObjs(); return;}
   if(o.pts){o.pts=drag.pts.map(q=>[q[0]+dx,q[1]+dy]); lineMoved(o);} else {o.x=drag.ox+dx; o.y=drag.oy+dy; if(drag.ox2!=null){o.x2=drag.ox2+dx; o.y2=drag.oy2+dy;} if(isAnc(o.t)) anchorMoved(o);} renderObjs();});
-const endDrag=()=>{if(!drag) return; svg.style.cursor=''; const f=drag.focus, st=drag.stretch||drag.vtx!=null; drag=null; if(st) renderBar(); save(); if(f) $('#objLabel')?.focus();};
+const endDrag=()=>{if(!drag) return; svg.style.cursor='';
+  if(drag.rectNew){const o=drag.o, u=unit(), a=drag.p0, w=Math.abs(o.pts[2][0]-a[0]), hh=Math.abs(o.pts[2][1]-a[1]);
+    if(w<u*2||hh<u*2){const W=u*14, H=u*9; o.pts=[[a[0]-W/2,a[1]-H/2],[a[0]+W/2,a[1]-H/2],[a[0]+W/2,a[1]+H/2],[a[0]-W/2,a[1]+H/2]];}   // simple toucher : rectangle standard, à ajuster
+    drag=null; tool=null; renderPalette(); renderObjs(); renderBar(); save(); return;}   // la zone reste sélectionnée : couleur du bord et nom dans la barre
+  const f=drag.focus, st=drag.stretch||drag.vtx!=null||drag.edge!=null; drag=null; if(st) renderBar(); save(); if(f) $('#objLabel')?.focus();};
+/* Zone de travail : on tire un coin (largeur et longueur) ou le milieu d'un côté (une seule dimension), le rectangle reste droit même tourné */
+function rectResize(P,vtx,edge,p){
+  const O=P[0], ux=P[1][0]-O[0], uy=P[1][1]-O[1], W=Math.hypot(ux,uy)||1, U=[ux/W,uy/W];
+  let V=[-U[1],U[0]]; const d3=[P[3][0]-O[0],P[3][1]-O[1]]; if(d3[0]*V[0]+d3[1]*V[1]<0) V=[-V[0],-V[1]];
+  const H=Math.abs(d3[0]*V[0]+d3[1]*V[1]), q=[(p[0]-O[0])*U[0]+(p[1]-O[1])*U[1],(p[0]-O[0])*V[0]+(p[1]-O[1])*V[1]];
+  let a0=0, a1=W, b0=0, b1=H;   // coins : 0 (a0,b0) · 1 (a1,b0) · 2 (a1,b1) · 3 (a0,b1)
+  if(vtx!=null){if(vtx===0||vtx===3) a0=q[0]; else a1=q[0]; if(vtx<2) b0=q[1]; else b1=q[1];}
+  if(edge!=null){if(edge===0) b0=q[1]; else if(edge===1) a1=q[0]; else if(edge===2) b1=q[1]; else a0=q[0];}
+  const at=(a,b)=>[O[0]+a*U[0]+b*V[0], O[1]+a*U[1]+b*V[1]];
+  return [at(a0,b0),at(a1,b0),at(a1,b1),at(a0,b1)];}
 svg.addEventListener('pointerup',endDrag); svg.addEventListener('pointercancel',endDrag);
 svg.addEventListener('dblclick',()=>finishLine());
 document.addEventListener('keydown',e=>{const tg=e.target, saisie=/TEXTAREA|SELECT/.test(tg.tagName)||(tg.tagName==='INPUT'&&!['range','checkbox','radio','button'].includes(tg.type));
