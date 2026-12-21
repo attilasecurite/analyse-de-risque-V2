@@ -953,8 +953,8 @@ const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AA
 /* Éléments du plan. k : veh = véhicule à l'échelle · pt = pastille · line = tracé · txt = texte */
 const TOOLS={   // couleurs vives, par famille : installation = oranges, accès = cyans, levage = violet, postes = rouges et roses, existant = bleus, à créer = verts, amiante = magentas
   camion:{g:'Installation',n:'Camion',k:'veh',c:'#FF3D00',w:7,h:2.5},
-  nacelle:{g:'Installation',n:'Nacelle (poste de travail)',p:'Nacelle',k:'veh',c:'#FF6D00',w:6.5,h:2.3,reach:10,lab:'Nacelle'},
-  grue_nac:{g:'Installation',n:'Camion-grue nacelle (36, 44, 52 m)',p:'Camion-grue nacelle',k:'veh',c:'#FFAB00',w:9.2,h:2.5,klaas:1,lab:'Camion-grue'},   // Klaas : cercle de portée d'après l'abaque
+  nacelle:{g:'Installation',n:'Nacelle ATTILA (Socage)',p:'Nacelle ATTILA',k:'veh',c:'#FF6D00',w:6.5,h:2.2,klaas:1,abq:'attila',lab:'Nacelle'},   // cercle de portée d'après l'abaque Socage
+  grue_nac:{g:'Installation',n:'Camion-grue nacelle (36, 44, 52 m)',p:'Camion-grue nacelle',k:'veh',c:'#FFAB00',w:9.2,h:2.5,klaas:1,abq:'klaas',lab:'Camion-grue'},   // Klaas : cercle de portée d'après l'abaque
   balisage:{g:'Installation',n:'Cône de balisage',p:'Cône',k:'pt',c:'#FF9100',cone:1},
   heras_ch:{g:'Installation',n:'Barrière Heras',p:'Heras',k:'line',c:'#FF4081',sw:.9,dash:[.35,.55],short:'Heras',heras:1},   // balisage du chantier : même tracé et mêmes panneaux de 3,50 m que la barrière de la zone amiante
   echelle:{g:'Accès',n:'Échelle',k:'pt',c:'#00BFA5',code:'ÉCH'},
@@ -990,22 +990,30 @@ const TOOLS={   // couleurs vives, par famille : installation = oranges, accès 
    plus bas que ce repère, la portée reste celle du repère. Valeurs indicatives : elles varient selon le porteur, à confirmer avec le loueur.
    L : longueur du porteur · W : largeur · ax : axe de rotation de la grue, en mètres depuis l'arrière du camion. */
 const KLAAS={
+  /* nacelle des agences ATTILA : Socage sur porteur 3,5 t, abaque constructeur (vue arrière, portée latérale depuis l'axe de la tourelle) ;
+     contour 80 kg = 1 personne, 230 kg = 2 personnes avec matériel ; sous 7 m de haut la portée diminue. La courbe « sbarco in quota » (sortie du panier en hauteur) n'est pas reprise. */
+  socage:{fam:'attila',n:'Nacelle ATTILA Socage',h:'',L:6.5,W:2.2,ax:2.6,def:'p230',src:'abaque constructeur Socage',
+    c:{a:[[19.05,2.69],[18.31,4.96],[17.83,6.12],[17.04,7.18],[16.19,8.02],[15.03,9.08],[13.76,9.92],[11.97,10.55],[9.85,10.98],[8.27,11.29],[6.94,11.29],[0,7.86]],
+       b:[[19.05,2.69],[18.31,4.96],[17.89,5.17],[15.24,5.91],[11.86,6.75],[8.27,7.49],[6.89,7.47],[0,4.01]]},p:{p80:['a',0],p230:['b',0]}},
   k750:{n:'Klaas K750',h:'36 m',L:8.1,W:2.3,ax:2,c:{a:[[33.4,3.5],[33,5.73],[32,9.48],[31,12.02],[30,14.03],[29,15.72],[28,17.18],[27,18.47],[26,19.62],[25,20.66],[24,21.6],[23,22.46],[22,23.25],[21,23.96],[20,24.61],[19,25.21],[18.4,25.54],[17,26.25],[16.4,26.52]]},p:{p120:['a',16.4],p200:['a',18.4]}},
   k950:{n:'Klaas K950',h:'44 m',L:9.2,W:2.5,ax:2.6,c:{a:[[41.1,3.5],[40,9.5],[39,12.8],[38,15.2],[37,17.3],[36,19.0],[35,20.6],[34,22.0],[33,23.3],[32,24.4],[31,25.5],[30,26.5],[29,27.4],[28,28.3],[27,29.1],[26,29.8],[25,30.5],[24,31.0],[23,31.7],[22,32.2],[21,32.8],[20.5,33.0]],b:[[40,3.0],[39,8.6],[38,12.0],[37,14.5],[36,16.6],[35,18.4],[34,19.9],[33,21.3],[32,22.6],[31,23.7],[30,24.8],[29,25.8],[28,26.7],[27,27.6],[26,28.3],[25,29.0],[24,29.6],[23,30.3],[22,31.0],[21.8,31.0],[21,31.4],[20,32.0],[19,32.5],[18.6,32.5]],r:[[36.6,4.5],[36,6.9],[35,10.3],[34,12.85],[33,14.75],[32,16.55],[31,18.0],[30,19.35],[29,20.55],[28,21.65],[27,22.7],[26,23.65],[25,24.5],[24,25.25],[23,26.0],[22,26.7],[21,27.3],[20,27.85],[19,28.35],[18,28.95],[17.7,29.0]]},p:{p120:['a',20.5],p200:['a',24],p300:['b',25],p500:['r',17.7]}},
   k1003:{n:'Klaas K1003',h:'52 m',L:10.9,W:2.55,ax:2.6,c:{a:[[50.3,6.0],[49,12.05],[48,13.6],[47,14.85],[46,15.9],[45,16.8],[44,17.55],[43,18.2],[42,18.75],[41,19.2],[40,19.65],[39.5,19.9],[39,20.6],[38,22.3],[37,23.7],[36,25.0],[35,26.2],[34,27.35],[33,28.35],[32,29.3],[31,30.15],[30,31.0],[29,31.75],[28,32.45],[27,33.1],[26,33.7],[25,34.35],[24,34.85],[23,35.35],[22,35.85],[21.5,36.0],[21,36.25],[20,36.65],[19,37.0]],b:[[50,8.5],[49,10.4],[48,11.95],[47,13.2],[46,14.2],[45,15.1],[44,15.9],[43,16.5],[42,17.05],[41.6,17.2],[39,17.25],[38,18.9],[37,20.55],[36,22.0],[35,23.3],[34,24.55],[33,25.65],[32,26.75],[31,27.6],[30,28.5],[29,29.35],[28,30.1],[27,30.85],[26,31.5],[25,32.15],[24,32.75],[23,33.3],[22.6,33.5],[22,33.85],[21,34.3],[20,34.7],[19.3,35.0],[19,35.1],[18,35.45],[17,35.85],[16.5,36.0]],r:[[44.5,5.3],[44,7.8],[43,9.8],[42,11.3],[41,12.45],[40,13.35],[39,14.1],[37.5,14.1],[37,15.35],[36,17.3],[35,19.0],[34,20.5],[33,21.85],[32,23.1],[31,24.25],[30,25.25],[29,26.2],[28,27.0]]},p:{p120:['a',19],p200:['a',21.5],p300:['b',22.6],p500:['r',28]}}
 };
-const PANIERS={p120:'1 pers. · 120 kg',p200:'2 pers. · 200 kg',p300:'3 pers. · 300 kg',p500:'3 pers. + matériel · 500 kg'};
-function klaasPortee(km,kp,h){const K=KLAAS[km], q=K.p[kp]||K.p.p200, c=K.c[q[0]], yc=q[1];
+const PANIERS={p80:'1 pers. · 80 kg',p230:'2 pers. + matériel · 230 kg',p120:'1 pers. · 120 kg',p200:'2 pers. · 200 kg',p300:'3 pers. · 300 kg',p500:'3 pers. + matériel · 500 kg'};
+const KFAM={attila:'socage',klaas:'k950'};   // modèle par défaut de chaque famille
+Object.values(KLAAS).forEach(K=>{K.fam=K.fam||'klaas'; K.def=K.def||'p200'; K.src=K.src||'abaque Klaas, à confirmer avec le loueur (varie selon le porteur)';});
+const nomN=K=>K.h?K.n+' '+K.h:K.n;
+function klaasPortee(km,kp,h){const K=KLAAS[km], q=K.p[kp]||K.p[K.def], c=K.c[q[0]], yc=q[1];
   if(h>c[0][0]) return 0;   // plus haut que le panier ne monte
   let xc=0; for(const [y,x] of c) if(y>=yc-1e-6) xc=x;   // portée au repère de charge
   if(h<=yc) return xc;
   for(let i=1;i<c.length;i++){const [y1,x1]=c[i-1], [y2,x2]=c[i]; if(h<=y1&&h>=y2) return y1===y2?Math.max(x1,x2):x1+(x2-x1)*(y1-h)/(y1-y2);}
   return xc;}
 const klaasHDef=()=>{const hs=S.roofs.map(r=>parseFloat(String(r.haut||'').replace(',','.'))).filter(v=>v>0); return hs.length?Math.round((Math.max(...hs)+1)*2)/2:10;};   // toit le plus haut + 1 m
-function klaasOf(o){const km=KLAAS[o.km]?o.km:'k950', K=KLAAS[km], kp=K.p[o.kp]?o.kp:'p200', h=o.hp>0?o.hp:klaasHDef(); return {km,K,kp,h,auto:!(o.hp>0),R:klaasPortee(km,kp,h)};}
+function klaasOf(o){const fam=(TOOLS[o.t]||{}).abq||'klaas', km=KLAAS[o.km]&&KLAAS[o.km].fam===fam?o.km:KFAM[fam], K=KLAAS[km], kp=K.p[o.kp]?o.kp:K.def, h=o.hp>0?o.hp:klaasHDef(); return {km,K,kp,h,auto:!(o.hp>0),R:klaasPortee(km,kp,h)};}
 const mTxt=v=>String(Math.floor(v*2)/2).replace('.',',');   // arrondi à 50 cm en dessous
 const klaasTxt=o=>{const q=klaasOf(o); return q.R?`portée ≈ ${mTxt(q.R)} m à ${mTxt(q.h)} m de haut (${PANIERS[q.kp]})`:`hors de portée à ${mTxt(q.h)} m de haut`;};
-const klaasNoms=()=>[...new Set(S.objs.filter(o=>o.t==='grue_nac').map(o=>{const q=klaasOf(o); return q.K.n+' '+q.K.h+(q.R?', portée ≈ '+mTxt(q.R)+' m':'');}))];
+const klaasNoms=()=>[...new Set(S.objs.filter(o=>o.t==='grue_nac').map(o=>{const q=klaasOf(o); return nomN(q.K)+(q.R?', portée ≈ '+mTxt(q.R)+' m':'');}))];
 const ZONE_COUL=[['#FF1744','rouge'],['#FF6D00','orange'],['#FFD600','jaune'],['#00E676','vert'],['#00E5FF','cyan'],['#2979FF','bleu'],['#D500F9','violet'],['#FF4081','rose']];   // couleurs du bord d'une zone de travail
 /* Ce qui est posé sur le plan pré-coche la réponse correspondante dans l'analyse. */
 const PLAN2AN={grue_nac:['epc','nacelle_couvreur'],filet_sf:['epc','filet_sousface'],echelle:['acces','echelle'],echaf:['acces','echaf_pied'],crino:['acces','crinoline'],escalier:['acces','escalier'],nacelle:['epc','nacelle'],gc:['epc','gc_temp'],gc_ex:['epc','gc_permanent'],acrotere:[['epc','acrotere'],['chemin','terrasse_protegee']]};
@@ -1802,7 +1810,7 @@ function needsTag(o){const T=TOOLS[o.t]; if(!T||T.num) return false; return T.k=
 function refMap(){const m={}; let i=0; S.objs.forEach(o=>{if(needsTag(o)) m[o.id]=letterOf(i++);}); return m;}
 function tagBadge(x,y,s,u){const fs=u*1.25, w=u*(1.1+.85*String(s).length);
   return `<g pointer-events="none"><rect x="${x-w/2}" y="${y-fs*.85}" width="${w}" height="${fs*1.7}" rx="${u*.45}" fill="#fff" stroke="#1b1b1b" stroke-width="${u*.18}"/><text x="${x}" y="${y}" font-family="Arial,Helvetica,sans-serif" font-size="${fs}" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#1b1b1b">${esc(s)}</text></g>`;}
-const klaasT=o=>{const q=klaasOf(o); return Object.assign({},TOOLS[o.t],{w:q.K.L,h:q.K.W,lab:q.K.n+' '+q.K.h});};
+const klaasT=o=>{const q=klaasOf(o); return Object.assign({},TOOLS[o.t],{w:q.K.L,h:q.K.W,lab:q.K.fam==='attila'?'Nacelle ATTILA':nomN(q.K)});};
 function drawObj(o,u,sel,num){
   if(TOOLS[o.t].k!=='veh'&&o.s) u*=o.s;   // taille réglée sur cet élément
   const T=TOOLS[o.t].klaas?klaasT(o):TOOLS[o.t].rect&&o.c?Object.assign({},TOOLS[o.t],{c:o.c}):TOOLS[o.t], F=S.frozen, m=mppEff()||(60/F.w/(F.z||1));     // sans échelle connue : l'image est supposée faire 60 m de large
@@ -1814,7 +1822,7 @@ function drawObj(o,u,sel,num){
     if(T.reach) h+=clip+`<g clip-path="url(#kc_${o.id})"><circle cx="${o.x}" cy="${o.y}" r="${T.reach/m}" fill="rgba(255,109,0,.12)" stroke="${T.c}" stroke-width="${u*.25}" stroke-dasharray="${u*.9} ${u*.6}" pointer-events="none"/></g>`;
     if(T.klaas&&mppEff()){const q=klaasOf(o), a=(o.r||0)*Math.PI/180, d=-w/2+q.K.ax/m*kMin, cx=o.x+d*Math.cos(a), cy=o.y+d*Math.sin(a), R=q.R/m;   // cercle centré sur l'axe de rotation de la grue
       if(R>0){const dx=F.w/2-cx, dy=F.h/2-cy, dl=Math.hypot(dx,dy)||1, ux=dl>1?dx/dl:Math.SQRT1_2, uy=dl>1?dy/dl:-Math.SQRT1_2, ex=cx+R*ux, ey=cy+R*uy;   // rayon tracé vers le centre de l'image : la cote reste visible
-        h+=clip+`<g clip-path="url(#kc_${o.id})" pointer-events="none"><circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(255,171,0,.10)" stroke="${T.c}" stroke-width="${u*.32}" stroke-dasharray="${u*1.3} ${u*.7}"/>`
+        h+=clip+`<g clip-path="url(#kc_${o.id})" pointer-events="none"><circle cx="${cx}" cy="${cy}" r="${R}" fill="${T.abq==='attila'?'rgba(255,109,0,.12)':'rgba(255,171,0,.10)'}" stroke="${T.c}" stroke-width="${u*.32}" stroke-dasharray="${u*1.3} ${u*.7}"/>`
           +`<path d="M${cx},${cy}L${ex},${ey}" stroke="${T.c}" stroke-width="${u*.2}" stroke-dasharray="${u*.6} ${u*.4}"/>`
           +txt((cx+ex)/2,(cy+ey)/2-u*.9,mTxt(q.R)+' m',u*1.25)+'</g>';}
       h+=`<circle cx="${cx}" cy="${cy}" r="${u*.45}" fill="${T.c}" stroke="#fff" stroke-width="${u*.15}" pointer-events="none"/>`;}
@@ -1891,7 +1899,8 @@ function legItem(t,M){const T=TOOLS[t], e=M[t];
   if(T.warn){const l=S.objs.filter(o=>o.t===t), noms=[...new Set(l.map(o=>(o.label||'').trim()).filter(Boolean))], sans=l.filter(o=>!(o.label||'').trim()).length;   // risques : on liste leurs noms
     return (l.length>1?'Risques':'Risque')+' : '+[...noms,sans?sans+' non nommé'+(sans>1?'s':''):''].filter(Boolean).join(' · ');}
   if(t==='secu') return secuTxt(M); if(T.heras) return herasTxt(M,t);
-  if(T.klaas) return 'Camion-grue nacelle : '+klaasNoms().join(' · ')+' (abaque Klaas)';
+  if(T.klaas){const l=[...new Set(S.objs.filter(o=>o.t===t).map(o=>{const q=klaasOf(o); return (q.K.fam==='attila'?'':nomN(q.K)+', ')+(q.R?'portée ≈ '+mTxt(q.R)+' m':'hors de portée')+' ('+PANIERS[q.kp]+')';}))];
+    return (t==='nacelle'?'Nacelle ATTILA : ':'Camion-grue nacelle : ')+l.join(' · ')+(t==='nacelle'?' (abaque Socage)':' (abaque Klaas)');}
   if(T.area) return T.n+' : '+(isNaN(e.area)||e.area==null?e.n+' zone(s)':fmtN(e.area)+' m²');
   return T.n+' : '+(T.k==='line'?(isNaN(e.len)?e.n+' tracé(s)':Math.round(e.len)+' m'):e.n);}
 function swatch(t,cc){const T=TOOLS[t], c=cc||T.c;
@@ -1913,7 +1922,7 @@ function mesureOf(o){const T=TOOLS[o.t], k=mppEff();
   if(T.k==='line'){const L=lenOf(o); if(L===null) return 'échelle inconnue'; return L+' m'+(T.heras?' · '+Math.max(1,up5(rawLen(o)*k/HERAS_LEN))+' panneaux':'');}
   if(T.umd) return String(T.w).replace('.',',')+' × '+String(T.h).replace('.',',')+' m';
   if(T.reach) return 'portée ≈ '+T.reach+' m';
-  if(T.klaas){const q=klaasOf(o); return q.K.n+' '+q.K.h+' · '+klaasTxt(o)+' — abaque Klaas, à confirmer avec le loueur';}
+  if(T.klaas){const q=klaasOf(o); return nomN(q.K)+' · '+klaasTxt(o)+' — '+q.K.src;}
   return '';}
 const coulLeg=t=>{if(!TOOLS[t].rect) return TOOLS[t].c; const l=[...new Set(S.objs.filter(o=>o.t===t).map(o=>o.c||TOOLS[t].c))]; return l.length===1?l[0]:TOOLS[t].c;};   // zones d'une seule couleur : la légende la reprend
 function legendBlock(){const M=measures();
@@ -1933,12 +1942,12 @@ function legendBlock(){const M=measures();
   return `<div class="scroll"><table class="legtab"><thead><tr><th>Repère</th><th>Symbole</th><th>Élément</th><th>Longueur, surface ou quantité</th><th>Commentaire</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${tot.length?`<p class="legtot"><b>Totaux :</b> ${tot.map(esc).join(' · ')}</p>`:''}`;}
 function renderLegend(){$('#legend').innerHTML=legendBlock();}
 /* camion-grue nacelle : modèle, panier et hauteur du plancher ; le cercle suit */
-function klaasBar(o){const q=klaasOf(o);
-  return `<span class="zcoul kgrp" role="group" aria-label="Modèle de nacelle"><span>Modèle</span>${Object.entries(KLAAS).map(([k,K])=>`<button type="button" class="kc${q.km===k?' on':''}" data-km="${k}" aria-pressed="${q.km===k}" title="${K.n}">${K.h}</button>`).join('')}</span>
-    <span class="zcoul kgrp" role="group" aria-label="Panier"><span>Panier</span>${Object.entries(PANIERS).map(([k,l])=>{const ok=!!q.K.p[k]; return `<button type="button" class="kc${q.kp===k?' on':''}" data-kp="${k}" aria-pressed="${q.kp===k}"${ok?'':` disabled title="Pas de panier 3 places sur la ${q.K.n}"`}>${l}</button>`;}).join('')}</span>
+function klaasBar(o){const q=klaasOf(o), mods=Object.entries(KLAAS).filter(([k,K])=>K.fam===q.K.fam);
+  return `${mods.length<2?'':`<span class="zcoul kgrp" role="group" aria-label="Modèle de nacelle"><span>Modèle</span>`+mods.map(([k,K])=>`<button type="button" class="kc${q.km===k?' on':''}" data-km="${k}" aria-pressed="${q.km===k}" title="${K.n}">${K.h}</button>`).join('')+'</span>'}
+    <span class="zcoul kgrp" role="group" aria-label="Panier"><span>Panier</span>${Object.entries(PANIERS).filter(([k])=>q.K.p[k]).map(([k,l])=>`<button type="button" class="kc${q.kp===k?' on':''}" data-kp="${k}" aria-pressed="${q.kp===k}">${l}</button>`).join('')}</span>
     <span class="kh"><label for="kH">Plancher du panier à</label><input type="number" id="kH" inputmode="decimal" min="1" max="60" step="0.5" value="${q.h}"> m${q.auto?' <small>(toit le plus haut + 1 m)</small>':''}</span>
     <span class="kres" id="kRes">${klaasRes(q)}</span>`;}
-const klaasRes=q=>(q.R?'Portée ≈ <b>'+mTxt(q.R)+' m</b>':'<b>Hors de portée</b> à cette hauteur')+' <small>· abaque Klaas, à confirmer avec le loueur (varie selon le porteur)</small>';
+const klaasRes=q=>(q.R?'Portée ≈ <b>'+mTxt(q.R)+' m</b>':'<b>Hors de portée</b> à cette hauteur')+' <small>· '+q.K.src+'</small>';
 function renderBar(){
   const bar=$('#bar'), o=S.objs.find(x=>x.id===selId);
   if(calib){bar.innerHTML=calib.pts.length<2?`<b>Échelle</b><span>Touchez le début puis la fin d’une longueur que vous connaissez (bord de toit, faîtage, longueur du bâtiment…).</span><button type="button" class="btn sm" data-a="echCancel">Annuler</button>`
@@ -1951,12 +1960,12 @@ function renderBar(){
       ${T.k!=='veh'?`<span class="szl"><label for="objSize">Taille</label><input type="range" id="objSize" min="40" max="250" step="10" value="${Math.round((o.s||1)*100)}"><output id="objSizeVal">${Math.round((o.s||1)*100)} %</output></span>`:''}
       <button type="button" class="btn sm" data-a="dup" title="Dupliquer (Ctrl+D). Ctrl+C puis Ctrl+V colle sous la souris.">Dupliquer</button>
       <button type="button" class="btn sm" data-a="del">Supprimer</button>`; return;}
-  bar.innerHTML=tool?`<b>${TOOLS[tool].n}</b><span>${TOOLS[tool].rect?'Tirez un rectangle sur le plan (ou touchez pour un rectangle standard). Ajustez ensuite ses côtés, puis choisissez la couleur du bord.':TOOLS[tool].k==='line'?(TOOLS[tool].area?'Touchez chaque angle de la zone, puis « Terminer le tracé » : la zone se ferme toute seule.':isLdv(tool)?'Touchez chaque ancrage (le trait s’y accroche) ou tirez le trait, puis « Terminer le tracé ».':'Touchez l’image point par point ou tirez le trait, puis « Terminer le tracé ».'):TOOLS[tool].cone?'Touchez l’image à chaque emplacement de cône.':tool==='poste'?'Touchez pour poser un poste. Restez appuyé et glissez pour marquer une zone (gouttière, faîtage).':TOOLS[tool].klaas?'Touchez l’image pour poser le camion. Le cercle montre jusqu’où va le panier (abaque Klaas) ; choisissez ensuite le modèle 36, 44 ou 52 m et le panier, et tournez le camion.':TOOLS[tool].warn?'Touchez l’image à l’endroit du risque, puis donnez-lui un nom (électrique, pression…).':'Touchez l’image pour le poser.'}</span>`
+  bar.innerHTML=tool?`<b>${TOOLS[tool].n}</b><span>${TOOLS[tool].rect?'Tirez un rectangle sur le plan (ou touchez pour un rectangle standard). Ajustez ensuite ses côtés, puis choisissez la couleur du bord.':TOOLS[tool].k==='line'?(TOOLS[tool].area?'Touchez chaque angle de la zone, puis « Terminer le tracé » : la zone se ferme toute seule.':isLdv(tool)?'Touchez chaque ancrage (le trait s’y accroche) ou tirez le trait, puis « Terminer le tracé ».':'Touchez l’image point par point ou tirez le trait, puis « Terminer le tracé ».'):TOOLS[tool].cone?'Touchez l’image à chaque emplacement de cône.':tool==='poste'?'Touchez pour poser un poste. Restez appuyé et glissez pour marquer une zone (gouttière, faîtage).':TOOLS[tool].abq==='attila'?'Touchez l’image pour poser la nacelle. Le cercle montre jusqu’où va le panier (abaque Socage) ; choisissez ensuite le panier, 1 personne (80 kg) ou 2 personnes avec matériel (230 kg), et tournez le camion.':TOOLS[tool].klaas?'Touchez l’image pour poser le camion. Le cercle montre jusqu’où va le panier (abaque Klaas) ; choisissez ensuite le modèle 36, 44 ou 52 m et le panier, et tournez le camion.':TOOLS[tool].warn?'Touchez l’image à l’endroit du risque, puis donnez-lui un nom (électrique, pression…).':'Touchez l’image pour le poser.'}</span>`
     :`<span>Choisissez un élément ${window.innerWidth>=1000?'à gauche':'ci-dessus'} puis touchez le plan. Glissez le fond pour recadrer.${S.frozen&&S.frozen.imported&&!S.frozen.mpp?' <b>Échelle de la photo inconnue :</b> « Tracer un repère » pour mesurer les longueurs.':''}</span>${S.objs.length?'<button type="button" class="btn sm" data-a="undo" style="margin-left:auto">Annuler le dernier</button>':''}`;
 }
 $('#bar').addEventListener('keydown',e=>{if(e.target.id==='echM'&&e.key==='Enter'){e.preventDefault(); calibOk();}});
 $('#bar').addEventListener('click',e=>{const zc=e.target.closest('[data-zc]'), kb=e.target.closest('[data-km],[data-kp]');
-  if(kb&&!kb.disabled){const g=S.objs.find(x=>x.id===selId); if(g){if(kb.dataset.km){g.km=S.klaasM=kb.dataset.km; if(!KLAAS[g.km].p[g.kp]) g.kp='p200';} else g.kp=S.klaasP=kb.dataset.kp; renderObjs(); renderBar(); save();} return;}   // modèle et panier, repris pour le camion suivant
+  if(kb&&!kb.disabled){const g=S.objs.find(x=>x.id===selId); if(g){if(kb.dataset.km){g.km=S.klaasM=kb.dataset.km; if(!KLAAS[g.km].p[g.kp]) g.kp=KLAAS[g.km].def;} else {g.kp=kb.dataset.kp; if(TOOLS[g.t].abq==='klaas') S.klaasP=g.kp; else S.nacP=g.kp;} renderObjs(); renderBar(); save();} return;}   // modèle et panier, repris pour le camion suivant
   if(zc){const z=S.objs.find(x=>x.id===selId); if(z){z.c=zc.dataset.zc; S.zoneC=z.c; renderObjs(); renderBar(); save();} return;}   // couleur du bord, reprise pour la zone suivante
   const a=e.target.closest('[data-a]')?.dataset.a; if(!a) return; const o=S.objs.find(x=>x.id===selId);
   if(a==='echOk'){calibOk(); return;} if(a==='echRedo'){calib={pts:[]}; renderObjs(); renderBar(); return;} if(a==='echCancel'){calib=null; renderObjs(); renderBar(); return;}
@@ -1996,7 +2005,7 @@ svg.addEventListener('pointerdown',e=>{
   if(g&&g.dataset.id){const o=S.objs.find(x=>x.id===g.dataset.id); if(o){const hd=e.target.dataset.h||''; selId=o.id;
     drag={o,p,ox:o.x,oy:o.y,ox2:o.x2,oy2:o.y2,pts:o.pts&&o.pts.map(q=>q.slice()),stretch:hd==='end',vtx:hd[0]==='v'?+hd.slice(1):null,edge:hd[0]==='e'?+hd.slice(1):null,lbox:hd==='lbox',lw:hd==='lw',olx:o.lx||0,oly:o.ly||0,left:hd==='lw'?labelGeom(o).x0:0}; try{svg.setPointerCapture(e.pointerId);}catch(err){} renderObjs(); renderBar(); return;}}
   if(tool){const T=TOOLS[tool];
-    const o={id:uid(),t:tool,x:p[0],y:p[1],r:0,label:''}; if(T.klaas){o.km=S.klaasM||'k950'; o.kp=KLAAS[o.km].p[S.klaasP]?S.klaasP:'p200';} S.objs.push(o); selId=o.id;
+    const o={id:uid(),t:tool,x:p[0],y:p[1],r:0,label:''}; if(T.klaas){o.km=T.abq==='klaas'?S.klaasM||'k950':'socage'; const pp=T.abq==='klaas'?S.klaasP:S.nacP; o.kp=KLAAS[o.km].p[pp]?pp:KLAAS[o.km].def;} S.objs.push(o); selId=o.id;
     drag={o,p,ox:o.x,oy:o.y,stretch:tool==='poste',focus:!!T.ask}; try{svg.setPointerCapture(e.pointerId);}catch(err){}
     renderObjs(); renderBar(); save(); return;}
   selId=null; drag={pan:true,p,last:[0,0]}; try{svg.setPointerCapture(e.pointerId);}catch(err){} svg.style.cursor='grabbing'; renderObjs(); renderBar();
